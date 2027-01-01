@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f9fc">
+<meta name="description" content="김진산이 위드위에서 설계한 초분광 AI 선별 시스템입니다. 시료 수집과 분광 보정, 재질 분류 모델 검증부터 여러 카메라의 추적 결과를 분출 제어에 연결한 과정을 소개합니다.">
+<title>초분광 AI 폐플라스틱 선별 시스템 | 김진산</title>
+<link rel="canonical" href="https://jinsan-rm.github.io/projects/hyperspectral-sorting/">
+<link rel="me" href="https://github.com/JinSan-RM">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/extrabold.2b28fc941c.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="author" content="김진산">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="김진산 포트폴리오">
+<meta property="og:title" content="초분광 AI 폐플라스틱 선별 시스템 | 김진산">
+<meta property="og:description" content="김진산이 위드위에서 설계한 초분광 AI 선별 시스템입니다. 시료 수집과 분광 보정, 재질 분류 모델 검증부터 여러 카메라의 추적 결과를 분출 제어에 연결한 과정을 소개합니다.">
+<meta property="og:url" content="https://jinsan-rm.github.io/projects/hyperspectral-sorting/">
+<meta property="og:image" content="https://jinsan-rm.github.io/preview.jpg">
+<meta property="og:image:secure_url" content="https://jinsan-rm.github.io/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="김진산 AI·SW 개발팀장 포트폴리오. AI 모델 설계부터 장비 제어까지, 초분광 AI 선별기 모형.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="초분광 AI 폐플라스틱 선별 시스템 | 김진산">
+<meta name="twitter:description" content="김진산이 위드위에서 설계한 초분광 AI 선별 시스템입니다. 시료 수집과 분광 보정, 재질 분류 모델 검증부터 여러 카메라의 추적 결과를 분출 제어에 연결한 과정을 소개합니다.">
+<meta name="twitter:image" content="https://jinsan-rm.github.io/preview.jpg">
+<meta name="twitter:image:alt" content="김진산 AI·SW 개발팀장 포트폴리오. AI 모델 설계부터 장비 제어까지, 초분광 AI 선별기 모형.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://jinsan-rm.github.io/#website","url":"https://jinsan-rm.github.io/","name":"김진산 포트폴리오","alternateName":"Jinsan Kim","inLanguage":"ko-KR","author":{"@id":"https://jinsan-rm.github.io/#jinsan-kim"}},{"@id":"https://jinsan-rm.github.io/projects/hyperspectral-sorting/#page","url":"https://jinsan-rm.github.io/projects/hyperspectral-sorting/","name":"초분광 AI 폐플라스틱 선별 시스템 | 김진산","description":"김진산이 위드위에서 설계한 초분광 AI 선별 시스템입니다. 시료 수집과 분광 보정, 재질 분류 모델 검증부터 여러 카메라의 추적 결과를 분출 제어에 연결한 과정을 소개합니다.","inLanguage":"ko-KR","isPartOf":{"@id":"https://jinsan-rm.github.io/#website"},"@type":"WebPage","author":{"@type":"Person","@id":"https://jinsan-rm.github.io/#jinsan-kim","name":"김진산","alternateName":"Jinsan Kim","url":"https://jinsan-rm.github.io/","sameAs":["https://github.com/JinSan-RM"],"jobTitle":"AI·SW 개발팀장","worksFor":{"@type":"Organization","name":"위드위"},"knowsAbout":["컴퓨터 비전","초분광 영상 분석","머신러닝","산업 설비 제어","생성형 AI"]},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"김진산 포트폴리오","item":"https://jinsan-rm.github.io/"},{"@type":"ListItem","position":2,"name":"초분광 AI 폐플라스틱 선별 시스템","item":"https://jinsan-rm.github.io/projects/hyperspectral-sorting/"}]}}]}</script>
+
+<link rel="stylesheet" href="/assets/site/style.019e35333d.css">
+</head>
+<body data-active-page="spectral" class="reading">
+<a class="skip" href="/projects/hyperspectral-sorting/#brief">프로젝트 본문으로 바로 가기</a>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs><filter id="shadowFix" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="table" tableValues="0 .012 .04 .074 .101 .127 .15 .18 .235 .29 1"/></feComponentTransfer></filter></defs>
+<symbol id="i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><path stroke="none" fill="currentColor" d="M9.6 7.4v9.2l7-4.6z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 5V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h.7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 13h12v8H6zM16 10.5h2"/></symbol>
+</svg>
+<header class="header" id="header">
+<div class="wrap navbar">
+ <a class="brand" href="/" aria-label="김진산 첫 화면"><b>JINSAN KIM</b></a>
+<nav class="desktop" aria-label="주요 메뉴"><a href="/#work">프로젝트</a><a href="/#profile">경력</a><a href="/#teaching">강의</a><a href="/#other">외주·데이터</a><a href="/#achievements">연구·수상</a></nav><button type="button" data-index aria-haspopup="dialog" aria-label="전체 9개 챕터 열기"><svg class="ic" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.6M3 12h.6M3 18h.6"/></svg>목차 <span>09</span></button>
+ <a class="get" href="/#contact">연락하기 <svg class="ic"><use href="#i-go"/></svg></a>
+
+</div>
+
+</header>
+<template data-view-slot="home"></template>
+
+<div id="detail">
+ <div class="casebar"><div class="wrap"><a class="link" href="/#work" data-back><svg class="ic turn"><use href="#i-arrow"/></svg>프로젝트</a><nav id="chapters" aria-label="이 장의 목차"><a href="/projects/hyperspectral-sorting/#brief">개요</a><a href="/projects/hyperspectral-sorting/#workbench">수집·처리</a><a href="/projects/hyperspectral-sorting/#modeling">모델링</a><a href="/projects/hyperspectral-sorting/#model">모델 검증</a><a href="/projects/hyperspectral-sorting/#runtime">장비 제어</a><a href="/projects/hyperspectral-sorting/#tests">현장 시험</a></nav><div class="bar-right"><button type="button" data-index aria-haspopup="dialog" aria-label="전체 9개 챕터 열기"><svg class="ic" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.6M3 12h.6M3 18h.6"/></svg>목차 <span>09</span></button><button class="link print" type="button" data-print><svg class="ic"><use href="#i-print"/></svg>인쇄</button><span id="case-index">02 / 09</span></div></div></div>
+ <main class="wrap case-body" id="case-body"><article class="case case-02" id="spectral">
+<section class="case-head" id="brief" data-short="개요" aria-label="프로젝트 개요 및 핵심 성과" tabindex="-1">
+<div class="hs20-identity"><div class="hs-kicker hs20-index"><span>01</span>프로젝트 개요</div><span>위드위 · AI·SW 개발팀장</span></div>
+<h1 tabindex="-1">초분광 AI 선별 시스템</h1>
+<p class="lede">현장별 제안요청서(RFP)에 맞춰 선별 시스템의 개념과 소프트웨어 동작을 설계했습니다.<br> 재질 분류 모델과 제어 소프트웨어를 직접 개발하고 현장 시험을 이끌었습니다. 장비 설계는 하드웨어 팀장이 맡았습니다.</p>
+<dl class="case-meta"><div><dt>담당</dt><dd>개념 설계 · AI 모델 · 제어 SW</dd></div><div><dt>기술</dt><dd>Python · PySide6 · NumPy · scikit-learn</dd></div><div><dt>사용 장비</dt><dd>Specim FX10+ · FX17e</dd></div><div><dt>개발·시험</dt><dd>2025 — 2026</dd></div></dl>
+<div class="hs20-links v30-spec-links" role="group" aria-label="초분광 주요 결과"><a href="/projects/hyperspectral-sorting/#deployment"><span>현장 납품</span>FX17e 적용 사례<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="/projects/hyperspectral-sorting/#runtime"><span>장비 제어</span>물체별 분출 시점<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="/projects/hyperspectral-sorting/#tests"><span>시험 결과</span>KTL 현장 시험<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+<div class="hs20-arch"><figure class="r9flow"><figcaption><b>실시간 입력과 저장본을 같은 경로로 처리합니다</b><span>FX10+ 개발 환경</span></figcaption><div class="r9lane"><div class="r9lanename">학습</div><div class="r9node"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h14v12H2z M16 10l6-3v10l-6-3z M6 12h5 M8.5 9.5v5"/></svg><strong>라인 스캔</strong><small>FX10+ · GigE Vision</small></div><div class="r9node"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5z M2 7v10l10 5 10-5V7 M12 12v10 M2 12l10 5 10-5"/></svg><strong>큐브 조립</strong><small>라인 · 밴드 · 위치</small></div><div class="r9node"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 3v18h20 M5 15l3-5 4 4 4-10 4 8"/></svg><strong>보정·라벨링</strong><small>기준판 · 영역 마스크</small></div><div class="r9node"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h5v5H3z M16 3h5v5h-5z M16 16h5v5h-5z M8 7.5h4V5h4 M12 7v11.5h4"/></svg><strong>학습·검증</strong><small>촬영 세션 단위 분할</small></div></div><div class="r9lane"><div class="r9lanename">실행</div><div class="r9node"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v15H2z M5 15l3-6 3 5 3-7 4 8 M9 22h6"/></svg><strong>입력·전처리</strong><small>실시간 · 저장본</small></div><div class="r9node"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v14H5z M9 9h6v6H9z M9 2v3 M15 2v3 M9 19v3 M15 19v3 M2 9h3 M2 15h3 M19 9h3 M19 15h3"/></svg><strong>픽셀별 추론</strong><small>재질 · 신뢰도</small></div><div class="r9node"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H3v5 M3 16v5h5 M16 21h5v-5 M21 8V3h-5 M7 9h10v6H7z"/></svg><strong>물체 검출</strong><small>연결 영역 · 면적</small></div><div class="r9node"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v16 M12 4v16 M20 4v16 M2 9h4 M10 16h4 M18 7h4"/></svg><strong>판정 결과 전달</strong><small>재질 · 좌표 · 점수</small></div></div><div class="r9flowtail">카메라와 재생 모듈의 데이터 형식을 통일했습니다. 모델에 전처리 설정과 밴드 정보를 함께 저장해 장비 없이도 촬영본을 다시 판정할 수 있습니다.</div></figure></div>
+</section>
+<section class="story" id="workbench" data-short="수집·처리" aria-label="초분광 데이터 수집과 처리" tabindex="-1">
+<div class="hs-intro">
+  <div class="hs-info">
+   <div class="hs-kicker hs20-index"><span>02</span>시료 수집·처리</div>
+   <h2>컨베이어 위의 시료를 <br>한 줄씩 스캔합니다</h2>
+   <p>카메라가 고밀도 폴리에틸렌(HDPE) 시료를 가로 한 줄씩 촬영합니다. 100줄과 256줄을 비교하면 윤곽이 쌓이는 과정을 볼 수 있습니다.</p>
+   <dl class="hs-key">
+    <div><dt>카메라</dt><dd>Specim FX10+ · GigE Vision</dd></div>
+    <div><dt>노출 시간</dt><dd>2 ms</dd></div>
+    <div><dt>수집 속도</dt><dd>초당 49.91줄</dd></div>
+   </dl>
+  </div>
+  <figure class="hs-native">
+   <div class="hs-native-top"><span>프로그램 실행 화면</span>
+    <div class="hs-switch" role="group" aria-label="수집 진행에 따른 프로그램 화면 선택"><button type="button" aria-pressed="false" aria-controls="hs-cap-100">100줄</button><button type="button" aria-pressed="true" aria-controls="hs-cap-256">256줄</button></div>
+   </div>
+   <div class="hs-caps">
+    <button class="hs-cap" type="button" hidden id="hs-cap-100" aria-label="100줄 수집 시점의 실제 프로그램 화면 확대"><img width="1641" height="738" src="/assets/spectral/scan-100.ac139ff349.png" alt="HDPE 시료 촬영 기록을 100줄까지 재생한 수집 화면" loading="lazy"><span class="r9lens"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>확대</span></button>
+    <button class="hs-cap" type="button" id="hs-cap-256" aria-label="전체 256줄 수집 시점의 실제 프로그램 화면 확대"><img width="1641" height="738" src="/assets/spectral/scan-256.78d2530354.png" alt="HDPE 시료 촬영 기록을 256줄까지 재생한 수집 화면" loading="lazy"><span class="r9lens"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>확대</span></button>
+   </div>
+   <figcaption><span>HDPE_02 · 2026.12.07 촬영 기록</span><button type="button" id="hs-start" aria-controls="hs-seek"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>5.11초 재생</button></figcaption>
+  </figure>
+ </div>
+ <div class="hs-flow">
+  <h3 class="hs20-subtitle">데이터 스트리밍 · 한 줄에 102,400개 측정값</h3>
+  <p>가로 1,024지점에서 100개 밴드를 읽어 3개만 화면에 합성했습니다. 원본은 모든 밴드와 프레임 번호, 시각을 함께 저장했습니다.</p>
+  <div class="hs-demo">
+   <div class="hs-views">
+    <figure>
+     <figcaption><b>라인 누적 영상</b><span>3개 밴드 합성</span></figcaption>
+     <div class="hs-preview">
+      <img id="hs-image" width="1024" height="256" src="/assets/spectral/spectral-preview.b3b9301acb.png" alt="HDPE 시료를 위에서 아래로 촬영한 3개 밴드 합성 영상" loading="lazy">
+      <i class="hs-shade" aria-hidden="true"></i><i class="hs-hair" aria-hidden="true"></i>
+     </div>
+     <div class="hs-scale"><span><span id="hs-where">100번째 줄 · 시료 구간</span></span><span>↓ 이동 방향</span></div>
+    </figure>
+    <svg class="hs-arrow ic" aria-hidden="true"><use href="#i-arrow"/></svg>
+    <figure>
+     <figcaption><b>선택한 한 줄의 신호</b><span>가로 위치 × 파장</span></figcaption>
+     <div class="hs-signal"><canvas id="hs-line" width="256" height="100" role="img" aria-label="선택한 라인의 각 위치에서 측정한 100개 밴드의 원신호"></canvas><span>0</span><span>99</span></div>
+     <div class="hs-scale"><span>세로축 · 밴드 번호</span><span>약함<i class="hs-color"></i>강함</span></div>
+    </figure>
+   </div>
+   <div class="hs-controls">
+    <button type="button" id="hs-play" aria-label="저장된 256줄을 처음부터 재생" aria-controls="hs-seek"><svg class="ic hs-go" aria-hidden="true"><use href="#i-play"/></svg><span>재생</span></button>
+    <input type="range" id="hs-seek" aria-label="촬영 라인 선택" min="1" max="256" value="100" step="1" aria-controls="hs-line hs-image">
+    <output id="hs-time" aria-live="off" for="hs-seek"><b>100</b> / 256줄 <i></i> 1.98초</output>
+   </div>
+  </div>
+  <div class="hs-note"><span>촬영 기록 5.11초 중 HDPE 시료에 라벨을 붙인 구간은 67~133번째 줄입니다.</span><button type="button" id="hs-focus">시료 중앙으로 이동 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+ </div>
+<div id="cube" role="group" tabindex="-1" aria-label="큐브 조립과 파장 대역 분석"><div class="hs-cube-grid">
+  <div class="hs-column">
+   <h3 class="hs20-subtitle">256줄의 스펙트럼을 큐브로 조립</h3>
+   <p>촬영한 순서대로 <strong>256 × 100 × 1,024</strong> 배열을 만들었습니다. 밴드 하나를 선택하면 해당 파장에서 본 시료 단면이 나타납니다.</p>
+  </div>
+  <div class="hs-column">
+   <h3 class="hs20-subtitle">파장 대역별 시료와 배경 비교</h3>
+   <p>이 시료와 컨베이어 배경의 평균 신호 차이는 <strong>B08에서 68.2&nbsp;DN</strong>, <strong>B42에서 1,227.3&nbsp;DN</strong>입니다. 밴드를 바꾸면 단면과 그래프가 함께 바뀝니다.</p>
+  </div>
+  <figure class="hs-vol">
+   <div class="hs-cv"><canvas width="1000" height="536" id="hs-cube" role="img" aria-label="가로 1,024지점, 이동 방향 256줄, 파장 100개 밴드로 쌓은 초분광 큐브"></canvas></div>
+   <figcaption><button type="button" id="hs-build" aria-controls="hs-cube" aria-label="256줄의 큐브 조립 과정 재생"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span>조립 재생</span></button><span id="hs-progress">256 / 256줄</span><span>약함<i class="hs-color"></i>강함</span></figcaption>
+  </figure>
+  <figure class="hs-plot">
+   <figcaption><span>평균 원신호 <small>DN</small></span><span><i></i>HDPE <b id="hs-obj">1,618.0</b></span><span><i></i>배경 <b id="hs-bg">390.7</b></span></figcaption>
+   <div class="hs-cv"><canvas id="hs-chart" width="1000" height="456" role="img" aria-label="밴드 0부터 99까지 HDPE 시료와 배경의 보정 전 평균 신호 비교"></canvas></div>
+  </figure>
+  <div class="hs-bandbar">
+   <div class="hs-read"><output id="hs-lambda" for="hs-band">약 655 nm</output><span id="hs-bn">밴드 42</span></div>
+   <div class="hs-band-control">
+    <input id="hs-band" type="range" min="0" max="99" value="42" step="1" aria-label="파장 대역 선택" aria-controls="hs-cube hs-chart hs-obj hs-bg">
+    <div aria-hidden="true"><span>400 nm</span><span>1,000 nm</span></div>
+   </div>
+   <div class="hs-fast" role="group" aria-label="대표 밴드로 바로 이동">
+    <button type="button" data-band="8" aria-pressed="false" aria-label="8번 밴드 약 448 나노미터">B08</button>
+    <button type="button" data-band="25" aria-pressed="false" aria-label="25번 밴드 약 552 나노미터">B25</button>
+    <button type="button" data-band="42" aria-pressed="true" aria-label="42번 밴드 약 655 나노미터">B42</button>
+    <button type="button" data-band="74" aria-pressed="false" aria-label="74번 밴드 약 848 나노미터">B74</button>
+   </div>
+  </div>
+ </div>
+ <div class="hs-method">
+  <span>DN은 보정 전 센서값입니다. 파장은 카메라 설정 범위 400~1,000 nm를 100개 밴드에 균등 배분한 근삿값입니다.</span>
+  <details><summary>데이터와 계산 방법</summary>
+   <p>프로그램의 재생 모듈로 HDPE_02 촬영본을 다시 읽고, 라인 번호와 시각을 보존해 큐브를 조립했습니다. 원본과 조립한 배열의 26,214,400개 값이 일치했습니다. 원본의 저장 순서는 라인, 밴드, 가로 위치입니다.</p>
+   <p>시료와 배경은 라벨링 화면에 저장한 영역을 사용했습니다. HDPE 12,628개 픽셀과 배경 77,064개 픽셀의 원신호(DN)를 밴드별로 평균했습니다. 이 값에는 조명과 센서의 영향도 포함됩니다.</p>
+   <p>수집 화면은 실제 프로그램에서 촬영 기록을 재생해 캡처했습니다. 재생 속도는 각 라인에 기록된 수집 시각을 따릅니다. 영상은 42·25·8번 밴드를 조합한 미리보기입니다. 신호 영상과 큐브 단면은 표시용으로 가로 4개 지점씩 평균을 내고 같은 색상 범위를 적용했습니다. 큐브의 축 길이는 설명을 위해 조정했습니다.</p>
+  </details>
+ </div></div>
+<details class="hs20-fold" id="hs20-fold-calibration" data-expand="calibration">
+<summary><span class="hs20-stamp">Specim FX10+</span><span class="hs20-copy"><strong>Dark·White 기준으로 반사율과 흡광도 계산</strong><small>같은 픽셀에서 파장별 원신호와 보정값 비교</small></span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<div id="calibration" class="cb-story hs20-fold-in" role="group" tabindex="-1" aria-label="FX10+ 신호 보정"><div class="cb-top">
+  <div>
+
+   <p>빛을 차단한 <b>Dark</b>와 흰색 기준판을 촬영한 <b>White</b>를 각각 200줄씩 평균했습니다. 가로 위치와 파장 대역이 같은 기준값으로 각 픽셀을 보정했습니다.</p>
+  </div>
+  <figure class="cb-pixel">
+   <div><img width="1024" height="256" id="cb-mini" alt="HDPE 시료의 100번째 줄에서 가로 좌표 570을 선택한 위치"><i aria-hidden="true"></i></div>
+   <figcaption><b>HDPE_02</b><span>100번째 줄 · x = 570</span></figcaption>
+  </figure>
+ </div>
+ <div class="cb-plots" role="group" aria-label="HDPE 시료 한 픽셀의 100개 밴드 변환 결과">
+  <figure class="cb-plot cb-raw">
+   <figcaption><b>원신호와 기준값</b><span>Raw · DN</span></figcaption>
+   <canvas id="cb-raw" width="816" height="432" role="img" aria-label="100개 밴드의 원신호와 암전 및 백색 기준값"></canvas>
+   <div class="cb-legend"><span><i></i>시료 <b id="cb-dn">1,823</b></span><span><i></i>White <b id="cb-white">2,870.460</b></span><span><i></i>Dark <b id="cb-dark">279.445</b></span></div>
+  </figure>
+  <figure class="cb-plot cb-ref">
+   <figcaption><b>반사율</b><span>Reflectance</span></figcaption>
+   <canvas id="cb-ref" width="816" height="432" role="img" aria-label="같은 위치에서 보정한 밴드별 반사율"></canvas>
+   <div class="cb-result"><span>R = (시료 − Dark) / <wbr>(White − Dark)</span><strong id="cb-r">59.57%</strong></div>
+  </figure>
+  <figure class="cb-plot cb-abs">
+   <figcaption><b>흡광도</b><span>Absorbance</span></figcaption>
+   <canvas id="cb-abs" width="816" height="432" role="img" aria-label="같은 위치에서 반사율로부터 계산한 밴드별 흡광도"></canvas>
+   <div class="cb-result"><span>A = −log₁₀(R)</span><strong id="cb-a">0.2249</strong></div>
+  </figure>
+ </div>
+ <div class="cb-rail">
+  <div class="cb-val"><b id="cb-band-text">B42</b><span id="cb-wavelength">약 655 nm</span></div>
+  <input class="cb-range" type="range" min="0" max="99" step="1" id="cb-band" value="42" aria-label="같은 픽셀의 보정 전후 밴드 선택" aria-controls="cb-raw cb-ref cb-abs hs-band">
+  <div class="cb-pick" role="group" aria-label="원신호와 보정 결과를 비교할 밴드">
+   <button type="button" data-f10="8" aria-pressed="false">B08</button><button type="button" data-f10="42" aria-pressed="true">B42</button>
+  </div>
+ </div>
+ <div class="cb-explain">
+  <p>같은 픽셀에서 B08과 B42의 원신호는 <b>376 DN과 1,823 DN</b>으로 약 4.85배 차이가 납니다. 두 밴드의 기준값으로 각각 보정하면 반사율은 <b>56.08%와 59.57%</b>입니다.</p>
+ </div>
+ <div class="cb-quality">
+  <div><b>기준 신호 검사</b><span>Dark 통과 · White 기준 미달 · White−Dark 차이 통과</span></div>
+  <p>백색 기준판의 신호가 약하고 위치별 편차가 컸습니다. 이 촬영본은 보정 과정을 설명하는 용도로 사용했습니다.</p>
+  <button class="cb-check" type="button" aria-label="FX10+ 프로그램의 Dark·White 검사 화면 확대"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>실제 검사 화면<img id="picture-calib" src="/assets/spectral/reference-check.c397b9933d.png" width="1416" height="792" alt="FX10+ 암전·백색 기준 신호와 밴드별 차이" loading="lazy"></button>
+ </div>
+ <details class="cb-notes">
+  <summary>선택한 픽셀의 계산식과 검증 기록</summary>
+  <div class="cb-math"><div><b>반사율 R</b><span id="cb-recipe"></span></div><div><b>흡광도 A</b><span id="cb-log"></span></div></div>
+  <p>2026년 12월 7일의 HDPE_02 촬영본과 같은 카메라, 노출 2 ms로 기록한 기준값을 사용했습니다. 앞의 그래프는 시료와 배경의 영역 평균이고, 이 계산은 시료 안 한 픽셀의 원신호를 사용합니다. 가로 좌표와 밴드 번호는 0부터 시작합니다.</p>
+  <p>전용 프로그램으로 다시 계산한 반사율 26,214,400개가 저장된 반사율과 모두 일치했습니다. 흡광도는 프로그램의 변환 함수로 다시 계산하고 기존 품질 기록의 평균·표준편차·백분위수와 대조했습니다. 흡광도 원본 파일은 이 촬영본에 별도로 저장되지 않았습니다.</p>
+  <p>계산에는 반올림 전 값을 썼습니다. 프로그램은 두 기준 신호의 차이가 절댓값으로 10⁻⁶ 미만이면 반사율을 0으로 채우고, 반사율을 0~1.5로 제한합니다. 흡광도는 R에 최솟값 10⁻⁶을 적용해 −log₁₀(R)로 변환한 뒤 0~10으로 제한합니다. 선택한 픽셀의 100개 밴드에서는 이 제한으로 바뀐 값이 없습니다.</p>
+  <p>White 신호의 중앙값은 센서 최대치의 25.53%로 기준 50%에 미달했습니다. 위치별 변동계수의 95백분위수는 24.24%로 허용치 5%를 넘었습니다. White와 Dark의 차이에 대한 1백분위수는 30.49 DN으로 기준 25 DN 이상이었습니다. 파장은 카메라 설정 범위를 균등 분할한 근삿값입니다.</p>
+ </details></div>
+</details>
+<details class="hs20-fold" id="hs20-fold-fx17e" data-expand="fx17e">
+ <summary><span class="hs20-stamp">Specim FX17e</span><span class="hs20-copy"><strong>224개 밴드로 비교한 PS와 HDPE</strong><small>별도 촬영본의 반사율·흡광도 그래프와 기준 신호 검사 결과</small></span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+ <div class="hs20-fold-in cb-story" id="fx17e" role="group" aria-label="224개 밴드로 비교한 PS와 HDPE" tabindex="-1"><p>같은 화면에 담긴 두 재질의 반사율을 비교했습니다. HDPE의 평균 반사율은 <b>B80에서 폴리스타이렌(PS)보다 낮고, B96에서는 더 높았습니다.</b></p>
+ <div class="sw-grid">
+  <figure class="sw-shot">
+   <button class="sw-zoom" type="button" aria-label="원본 반사율 미리보기 확대">
+    <img id="sw-photo" src="/assets/spectral/swir-preview.1698b5530f.png" width="640" height="1000" alt="FX17e 프로젝트의 2026년 6월 23일 촬영본 · 저장된 반사율 미리보기" loading="lazy">
+    <span class="sw-outline sw-bg" aria-hidden="true"><span>배경</span></span>
+    <span class="sw-outline sw-ps" aria-hidden="true"><span>PS</span></span>
+    <span class="sw-outline sw-hd" aria-hidden="true"><span>HDPE</span></span>
+    <span class="r9lens"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>확대</span>
+   </button>
+   <figcaption>실제 촬영본 · 2026.06.23</figcaption>
+  </figure>
+  <div class="sw-data">
+   <figure class="sw-chart">
+    <figcaption><b id="sw-tit">영역별 평균 반사율</b>
+     <div class="cb-pick" role="group" aria-label="FX17e 스펙트럼 표시 방식">
+      <button type="button" data-conversion="r" aria-controls="sw-curve" aria-pressed="true">반사율</button>
+      <button type="button" data-conversion="a" aria-controls="sw-curve" aria-pressed="false">흡광도</button>
+     </div>
+    </figcaption>
+    <div class="sw-keys"><span><i></i>HDPE <b id="sw-hd"></b></span><span><i></i>PS <b id="sw-ps"></b></span><span><i></i>배경 <b id="sw-bg"></b></span></div>
+    <canvas id="sw-curve" width="1640" height="560" role="img" aria-label="배경과 두 시료의 밴드별 평균 반사율"></canvas>
+   </figure>
+   <div class="cb-rail">
+    <div class="cb-val"><b id="sw-index">B96</b><span id="sw-nm">1,265.74 nm</span></div>
+    <input class="cb-range" type="range" min="0" max="223" value="96" step="1" id="sw-band" aria-label="FX17e 측정 밴드 선택" aria-controls="sw-curve sw-bg sw-ps sw-hd">
+    <div class="cb-pick sw-quick" role="group" aria-label="FX17e의 두 밴드 비교"><button type="button" data-f17="80" aria-pressed="false">B80</button><button type="button" data-f17="96" aria-pressed="true">B96</button></div>
+   </div>
+   <div class="sw-facts"><span>가로 640지점</span><span>1,000줄</span><span>노출 5.5 ms</span><span>프로젝트 파장표 기준</span></div>
+  </div>
+ </div>
+ <div class="sw-scope"><b>분석 범위</b><p>저장된 반사율 큐브에서 각 픽셀의 흡광도를 다시 계산했습니다. 백색 기준판은 단독 검사를 통과하지 못했고, Dark와 White의 조합 검사에서도 경고가 나왔습니다.</p></div>
+ <details class="cb-notes">
+  <summary>촬영본과 계산 기준</summary>
+  <p>FX17e로 기록된 개발 프로젝트의 실제 수집 세션 12건에서 반사율 큐브를 확인했습니다. 이 중 Dark·White와 촬영 노출이 일치하는 7건에서 두 재질이 함께 찍힌 한 건을 골랐습니다. 장치 정보에 모델명이 남아 있지 않아 개발 문서와 프로젝트 설정을 근거로 FX17e로 표기했습니다.</p>
+  <p>원신호(RAW)가 남아 있지 않아 저장된 반사율 큐브를 분석했습니다. 그래프는 반사율 큐브와 연결된 기존 시료 좌표를 사용합니다. HDPE 2,669픽셀, PS 6,758픽셀, 배경 76,128픽셀에서 각각 밴드별 평균을 구했습니다. 흡광도는 각 픽셀을 변환한 뒤 평균했습니다.</p>
+  <p>224개 파장값은 프로젝트의 파장 보정표 첫 열을 사용했습니다. 이 파장표가 촬영 장비의 일련번호와 일치하는지는 확인되지 않았습니다. 두 카메라는 촬영 날짜와 시료, 파장 범위가 달라 결과를 직접 비교하지 않았습니다.</p>
+ </details></div>
+</details>
+</section>
+<section class="story" id="modeling" data-short="모델링" aria-label="E2E 모델링 프로그램" tabindex="-1">
+<div class="hs-next">
+<div class="hs-kicker hs20-index"><span>03</span>E2E 모델링 프로그램</div>
+<h2>시료 라벨링부터 오분류 원인 추적까지</h2>
+<p>시료 수집부터 라벨링·학습·평가까지 한 프로그램에서 처리하도록 첫 버전을 단독 개발했습니다. 이후 팀원들과 함께 데이터 증강·검증 절차를 개선하고 오분류한 시료의 검출 위치를 비교할 수 있게 했습니다.</p>
+<div class="r9gallery spec-gallery" data-gallery="spec">
+ <div class="r9sidenav"><div class="r9sidetop"><span class="r9category">E2E 모델링 프로그램</span><div role="group" class="r9options" aria-label="E2E 모델링 프로그램 화면 선택"><button type="button" data-gallery-pos="0" aria-pressed="true" aria-controls="spec-stage"><span>01</span>시료 라벨링</button><button type="button" data-gallery-pos="1" aria-pressed="false" aria-controls="spec-stage"><span>02</span>학습 데이터</button><button type="button" data-gallery-pos="2" aria-pressed="false" aria-controls="spec-stage"><span>03</span>오분류 분석</button><button type="button" data-gallery-pos="3" aria-pressed="false" aria-controls="spec-stage"><span>04</span>모델별 검출</button><button type="button" data-gallery-pos="4" aria-pressed="false" aria-controls="spec-stage"><span>05</span>런타임 재생</button></div></div>
+ <div class="r9captions" aria-live="polite" aria-atomic="true"><div class="r9cap"><span>01 / 05</span><div><h3>시료와 배경의 스펙트럼</h3><p>주황색은 HDPE 시료, 보라색은 배경입니다. 선택 영역의 평균 스펙트럼과 픽셀별 주성분 분석(PCA) 결과를 함께 확인합니다.</p></div></div><div class="r9cap" hidden><span>02 / 05</span><div><h3>촬영 15건에서 만든 743개 영역</h3><p>촬영마다 시료와 배경을 각각 5 × 5로 나눴습니다. 총 750칸 중 PP 시료의 픽셀이 없는 7칸을 제외했습니다.</p></div></div><div class="r9cap" hidden><span>03 / 05</span><div><h3>HDPE를 PP로 읽은 경우</h3><p>반사율 기반 PLS-DA의 학습 데이터 결과입니다. 행은 실제 재질, 열은 예측입니다. HDPE 125개 중 23개를 PP로 분류했습니다.</p></div></div><div class="r9cap" hidden><span>04 / 05</span><div><h3>같은 시료, 다른 검출 결과</h3><p>첫 행은 PP 한 조각을 세 모델로 다시 판정한 결과입니다. 점수 기준 0.50, 최소 면적 25픽셀로 맞춰도 검출 후보 수가 달랐습니다.</p></div></div><div class="r9cap" hidden><span>05 / 05</span><div><h3>판정 기록과 검출 위치 대조</h3><p>별도 런타임 기록에서 PS 한 조각을 검출했습니다. 판정 점수는 0.72, 검출 상자는 179 × 74픽셀입니다. 아래 그래프는 화면 중앙의 스펙트럼입니다.</p></div></div></div></div>
+ <div class="r9stage" id="spec-stage"><button type="button" class="r9shot" data-gidx="0" aria-label="HDPE 시료의 라벨과 100개 밴드의 신호, PCA 산점도 크게 보기"><span class="r16-frame"><img id="picture-label" src="/assets/spectral/labeling.884b95a440.png" width="2112" height="1371" alt="HDPE 시료의 라벨과 100개 밴드의 신호, PCA 산점도" loading="lazy"><span class="r9lens"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>확대</span></span></button><button type="button" class="r9shot r16-stats" data-gidx="1" aria-label="학습 데이터의 배경·HDPE·PS·PP 표본 분포 크게 보기 · 촬영 세션 15건, 시료 영역 368개, 배경 영역 375개" hidden><span class="r16-frame"><img id="picture-dataset" src="/assets/spectral/samples.0622d0a333.png" width="1379" height="393" alt="학습 데이터의 배경·HDPE·PS·PP 표본 분포" loading="lazy"><span class="r9lens"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>확대</span></span><span class="r16-readout"><span><small>촬영 세션</small><strong>15건</strong></span><span><small>시료 영역</small><strong>368개</strong></span><span><small>배경 영역</small><strong>375개</strong></span></span></button><button type="button" class="r9shot r16-stats" data-gidx="2" aria-label="PLS-DA 학습 데이터의 혼동행렬 크게 보기 · HDPE → PP 23 / 125, PP → HDPE 12 / 118, PP → PS 13 / 118" hidden><span class="r16-frame"><img id="picture-confusion" src="/assets/spectral/confusion.280ebe6f3c.png" width="776" height="326" alt="PLS-DA 학습 데이터의 혼동행렬" loading="lazy"><span class="r9lens"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>확대</span></span><span class="r16-readout"><span><small>HDPE → PP</small><strong>23 / 125</strong></span><span><small>PP → HDPE</small><strong>12 / 118</strong></span><span><small>PP → PS</small><strong>13 / 118</strong></span></span></button><button type="button" class="r9shot r16-stats" data-gidx="3" aria-label="반사율 입력으로 촬영본 3건을 모델 3종에 재생한 결과 크게 보기 · Extra Trees 1개, Random Forest 4개, 로지스틱 회귀 298개" hidden><span class="r16-frame"><img id="picture-review" src="/assets/spectral/compare.086f79b745.png" width="2283" height="873" alt="반사율 입력으로 촬영본 3건을 모델 3종에 재생한 결과" loading="lazy"><span class="r9lens"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>확대</span></span><span class="r16-readout"><span><small>Extra Trees</small><strong>1개</strong></span><span><small>Random Forest</small><strong>4개</strong></span><span><small>로지스틱 회귀</small><strong>298개</strong></span></span></button><button type="button" class="r9shot" data-gidx="4" aria-label="런타임 뷰어에서 재생한 PS 시료의 검출 상자 크게 보기" hidden><span class="r16-frame"><img id="picture-overlay" src="/assets/spectral/runtime.69c639b121.png" width="2346" height="1419" alt="런타임 뷰어에서 재생한 PS 시료의 검출 상자" loading="lazy"><span class="r9lens"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>확대</span></span></button></div></div><p class="r9source">2026년 12월 · 실제 촬영본과 학습 기록을 불러온 프로그램 화면</p>
+</section>
+<section class="story" id="model" data-short="모델 검증" aria-label="모델 선정 및 성능 검증" tabindex="-1">
+<div class="hs-kicker hs20-index"><span>04</span>모델 선정·성능 검증</div>
+<h2>촬영 단위로 나눠 6개 분류기를 검증했습니다</h2>
+<div class="r16-analysis">
+ <div class="r16-compare">
+  <table aria-label="6개 분류기별 5분할 교차검증 평균 균형 정확도">
+  <caption>촬영 단위 5분할 교차검증 <span>평균 균형 정확도</span></caption>
+  <thead><tr><th scope="col">분류 모델</th><th scope="col">원신호 <small>96밴드</small></th><th scope="col">반사율 <small>64밴드</small></th></tr></thead>
+  <tbody><tr><th scope="row">로지스틱 회귀</th><td><span class="r16-track" aria-hidden="true"><i style="width:47.4%"></i></span><b>47.4%</b></td><td><span class="r16-track" aria-hidden="true"><i style="width:74.4%"></i></span><b>74.4%</b></td></tr><tr><th scope="row">선형 SVM</th><td><span class="r16-track" aria-hidden="true"><i style="width:57.9%"></i></span><b>57.9%</b></td><td><span class="r16-track" aria-hidden="true"><i style="width:72.2%"></i></span><b>72.2%</b></td></tr><tr><th scope="row">PLS-DA</th><td><span class="r16-track" aria-hidden="true"><i style="width:49.6%"></i></span><b>49.6%</b></td><td><span class="r16-track" aria-hidden="true"><i style="width:69.8%"></i></span><b>69.8%</b></td></tr><tr><th scope="row">RBF SVM</th><td><span class="r16-track" aria-hidden="true"><i style="width:46.0%"></i></span><b>46.0%</b></td><td><span class="r16-track" aria-hidden="true"><i style="width:61.7%"></i></span><b>61.7%</b></td></tr><tr><th scope="row">Extra Trees</th><td><span class="r16-track" aria-hidden="true"><i style="width:55.6%"></i></span><b>55.6%</b></td><td><span class="r16-track" aria-hidden="true"><i style="width:61.2%"></i></span><b>61.2%</b></td></tr><tr><th scope="row">Random Forest</th><td><span class="r16-track" aria-hidden="true"><i style="width:55.0%"></i></span><b>55.0%</b></td><td><span class="r16-track" aria-hidden="true"><i style="width:58.9%"></i></span><b>58.9%</b></td></tr></tbody></table>
+ </div>
+
+ <div class="r16-finding"><span>데이터 분할 기준</span><h3>한 장의 영역은 모두<br> 한 그룹으로 묶었습니다</h3>
+  <p>촬영 15건에서 743개 영역을 추출했습니다. 신호가 비슷한 인접 영역이 학습과 평가에 나뉘어 들어가는 것을 막았습니다.</p>
+  <p>12건으로 학습하고 3건으로 평가하는 과정을 다섯 번 반복해 모든 촬영본을 한 번씩 검증했습니다.</p>
+ </div></div>
+<p class="r16-note">2026.12.07 · 균형 정확도는 배경을 포함한 네 클래스의 재현율 평균입니다. 두 입력 조건은 보정 방식과 밴드 수가 모두 달라 점수 차이를 반사율 보정만의 효과로 해석하기 어렵습니다.</p>
+<div class="hs20-result"><div class="hs20-label"><b>모델 검토 기준</b><span>2026.12 · PP 시료 1장 재생</span></div>
+<h3 class="hs20-subtitle">분류 점수가 높아도 배경을 물체로 오인할 수 있습니다</h3>
+<p>균형 정확도가 가장 높았던 로지스틱 회귀는 PP 한 조각에서 후보를 298개 검출했습니다. 불필요한 분출을 줄이기 위해 시료 밖 후보 수와 실제 시료에 겹친 정도(IoU)를 함께 비교했습니다.</p>
+<div class="r16-replay" role="group" aria-label="같은 PP 촬영본의 검출 상자 비교"><figure><figcaption><b>로지스틱 회귀</b><span>균형 정확도 74.4%</span></figcaption>
+ <button type="button" aria-label="PP 한 조각의 검출 결과 · 로지스틱 회귀 · 후보 298개 확대"><img src="/assets/spectral/lr-replay.6d9e839e0d.png" alt="PP 한 조각의 검출 결과 · 로지스틱 회귀 · 후보 298개" width="1024" height="256" loading="lazy"><span aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></button>
+ <div><span>검출 후보 298개 중 시료 밖 <b>295개</b></span><span>최대 IoU <b>0.863</b></span></div></figure><figure><figcaption><b>Extra Trees</b><span>균형 정확도 61.2%</span></figcaption>
+ <button type="button" aria-label="PP 한 조각의 검출 결과 · Extra Trees · 후보 1개 확대"><img src="/assets/spectral/extra-trees-replay.bdac6484d0.png" alt="PP 한 조각의 검출 결과 · Extra Trees · 후보 1개" width="1024" height="256" loading="lazy"><span aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></button>
+ <div><span>검출 후보 1개 중 시료 밖 <b>0개</b></span><span>최대 IoU <b>0.959</b></span></div></figure></div>
+<p class="hs20-limit">균형 정확도는 반사율 64밴드로 촬영 15건을 교차검증한 평균입니다. 검출 상자는 학습에 사용한 PP_02 한 장의 재생 결과입니다.</p>
+</div>
+<details class="r16-evidence"><summary>전처리 방법과 검증표·밴드 중요도·라벨 분석 보기</summary><p class="hs20-method">양 끝에서 두 밴드씩 제외한 뒤 Savitzky–Golay 필터로 1차 미분하고 SNV로 정규화했습니다. 반사율 모델은 학습 데이터에서 클래스 간 차이가 큰 64개 밴드를 F 검정으로 골랐습니다. PP_02 검출 비교에는 두 모델 모두 반사율 입력, 점수 기준 0.50, 최소 면적 25픽셀을 적용했습니다.</p><div class="r9gallery spec-gallery r16-more" data-gallery="spec-more">
+ <div class="r9sidenav"><div class="r9sidetop"><span class="r9category">모델 검증과 분석 자료</span><div role="group" class="r9options" aria-label="모델 검증과 분석 자료 화면 선택"><button type="button" data-gallery-pos="0" aria-pressed="true" aria-controls="spec-more-stage"><span>01</span>검증 결과표</button><button type="button" data-gallery-pos="1" aria-pressed="false" aria-controls="spec-more-stage"><span>02</span>밴드 중요도</button><button type="button" data-gallery-pos="2" aria-pressed="false" aria-controls="spec-more-stage"><span>03</span>보정 전후 신호</button><button type="button" data-gallery-pos="3" aria-pressed="false" aria-controls="spec-more-stage"><span>04</span>격자 경계</button></div></div>
+ <div class="r9captions" aria-live="polite" aria-atomic="true"><div class="r9cap"><span>01 / 04</span><div><h3>6개 모델과 두 입력 조건</h3><p>Random 열에 촬영 세션 단위 교차검증 결과가 표시됩니다. 촬영일이 하루이고 생산 로트가 기록되지 않아 날짜별·로트별 검증은 제외했습니다.</p></div></div><div class="r9cap" hidden><span>02 / 04</span><div><h3>어떤 밴드가 분류에 기여했을까?</h3><p>반사율 PLS-DA의 중요도 표입니다. 평균 점수가 높은 84번, 63번, 18번은 센서의 밴드 번호입니다.</p></div></div><div class="r9cap" hidden><span>03 / 04</span><div><h3>재질별 스펙트럼 비교</h3><p>별도 FX10 촬영 44건을 재질별로 묶은 분석 자료입니다. 평균을 1로 맞춘 뒤 신호의 형태가 보정 전후에 어떻게 바뀌는지 비교했습니다.</p></div></div><div class="r9cap" hidden><span>04 / 04</span><div><h3>격자 안에 배경이 얼마나 섞일까?</h3><p>별도 3 × 3 분할 예시입니다. 파란색 다각형 안에 포함되는 픽셀의 비율을 계산해, 시료 가장자리에서 배경이 섞이는 칸을 찾습니다.</p></div></div></div></div>
+ <div class="r9stage" id="spec-more-stage"><button type="button" class="r9shot" data-gidx="0" aria-label="학습 결과와 교차검증을 구분한 모델 12개 조합 크게 보기"><span class="r16-frame"><img id="picture-scores" src="/assets/spectral/cross-validation.cbbf83b5f1.png" width="1560" height="588" alt="학습 결과와 교차검증을 구분한 모델 12개 조합" loading="lazy"><span class="r9lens"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>확대</span></span></button><button type="button" class="r9shot" data-gidx="1" aria-label="PLS-DA 중요도 상위 밴드와 평균 점수 크게 보기" hidden><span class="r16-frame"><img id="picture-bands" src="/assets/spectral/feature-ranking.df140b582d.png" width="813" height="438" alt="PLS-DA 중요도 상위 밴드와 평균 점수" loading="lazy"><span class="r9lens"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>확대</span></span></button><button type="button" class="r9shot" data-gidx="2" aria-label="별도 FX10 촬영 자료의 원신호와 반사율 비교 크게 보기" hidden><span class="r16-frame"><img id="picture-spectrum" src="/assets/spectral/reflectance.394a7ef41b.png" width="1980" height="802" alt="별도 FX10 촬영 자료의 원신호와 반사율 비교" loading="lazy"><span class="r9lens"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>확대</span></span></button><button type="button" class="r9shot" data-gidx="3" aria-label="다각형 라벨과 3 × 3 격자 경계 비교 크게 보기" hidden><span class="r16-frame"><img id="picture-roi" src="/assets/spectral/label-methods.632c8757b4.png" width="1773" height="755" alt="다각형 라벨과 3 × 3 격자 경계 비교" loading="lazy"><span class="r9lens"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>확대</span></span></button></div></div></details><details class="hs20-fold" id="hs20-fold-foreground" data-expand="foreground"><summary><span class="hs20-stamp">검출 영역</span><span class="hs20-copy"><strong>화면 끝의 오검출을 줄인 실험</strong><small>촬영 45건에서 후보 90개 → 45개 · 시료 위치 일치는 전후 모두 44건</small></span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="hs20-fold-in hs20-check" id="foreground" role="group" aria-label="촬영본 45건의 검출 영역 비교" tabindex="-1">
+
+<p>검출기가 컨베이어 오른쪽의 밝은 띠를 물체로 인식했습니다. 세 가지 노출로 촬영한 45건에서 오른쪽 32열을 제외하기 전후를 비교했습니다.</p>
+<div class="hs20-scan-grid"><div class="r9scan" id="r9scan">
+    <div class="scan-top"><b>검출 영역 비교</b><div class="scan-choices" role="group" aria-label="촬영 시료 선택"><button type="button" data-trial="0" aria-pressed="true">PP 01 <span>2ms</span></button><button type="button" data-trial="1" aria-pressed="false">HDPE 02 <span>3ms</span></button><button type="button" data-trial="2" aria-pressed="false">PP 01 <span>4ms</span></button></div></div><figure data-scan="0"><div class="scan-zone"><img src="/assets/spectral/pp-scan.e86b8cf081.png" width="1024" height="256" alt="PP 01 초분광 시료 촬영본과 오른쪽 가장자리 띠" loading="lazy">
+        <svg aria-hidden="true" viewBox="0 0 1024 256" preserveAspectRatio="none"><rect class="sample-box" x="315" y="50" width="242" height="63" vector-effect="non-scaling-stroke" /><rect class="spurious" x="1004" y="2" width="18" height="252" vector-effect="non-scaling-stroke" /><rect class="omit-zone" x="992" y="0" width="32" height="256"/></svg></div>
+        <figcaption><b>PP 01 · 노출 2ms</b><span>IoU 0.552　위치 일치</span></figcaption></figure><figure data-scan="1" hidden><div class="scan-zone"><img src="/assets/spectral/hdpe-scan.6f7a6cd1a4.png" width="1024" height="256" alt="HDPE 02 초분광 시료 촬영본과 오른쪽 가장자리 띠" loading="lazy">
+        <svg aria-hidden="true" viewBox="0 0 1024 256" preserveAspectRatio="none"><rect class="sample-box" x="333" y="67" width="207" height="66" vector-effect="non-scaling-stroke" /><rect class="spurious" x="1007" y="2" width="15" height="252" vector-effect="non-scaling-stroke" /><rect class="omit-zone" x="992" y="0" width="32" height="256"/></svg></div>
+        <figcaption><b>HDPE 02 · 노출 3ms</b><span>IoU 0.940　위치 일치</span></figcaption></figure><figure data-scan="2" hidden><div class="scan-zone"><img src="/assets/spectral/pp-edge.4eb7b4bffa.png" width="1024" height="256" alt="PP 01 초분광 시료 촬영본과 오른쪽 가장자리 띠" loading="lazy">
+        <svg aria-hidden="true" viewBox="0 0 1024 256" preserveAspectRatio="none"><rect class="sample-box" x="362" y="95" width="253" height="61" vector-effect="non-scaling-stroke" /><rect class="spurious" x="1009" y="2" width="13" height="252" vector-effect="non-scaling-stroke" /><rect class="omit-zone" x="992" y="0" width="32" height="256"/></svg></div>
+        <figcaption><b>PP 01 · 노출 4ms</b><span>IoU 0.477　위치 불일치</span></figcaption></figure>
+    <div class="scan-line"><span class="mark-a">시료 후보</span><span class="mark-b">가장자리 오검출</span><span class="mark-c">제외한 32열</span></div>
+    <div class="scan-bottom"><div class="scan-choices scan-mode" role="group" aria-label="검출 영역 조건 선택"><button type="button" data-mask="0" aria-pressed="true">전체 화면</button><button type="button" data-mask="1" aria-pressed="false">오른쪽 32열 제외</button></div>
+    <strong id="component-count">검출 후보 2개</strong></div><p id="scan-message" role="status"></p></div>
+    <div class="r9bars"><div class="r9bartitle"><b>전체 검출 후보</b><span>촬영 45건 합계</span></div>
+<div><span>전체 화면</span><div class="r9rail"><i style="width:100%"></i></div><b>90개</b></div>
+<div><span>오른쪽 32열 제외</span><div class="r9rail"><i style="width:50%"></i></div><b>45개</b></div>
+<p>두 조건 모두 <b>45건 중 44건</b>에서 시료 위치가 일치했습니다(IoU ≥ 0.5).</p></div>
+</div>
+<p class="r9source">예시 3장에는 실제 검출 좌표를 표시했습니다. 같은 자료로 제외 폭을 정했으므로 화면 끝을 지나는 시료가 누락되는지는 새 촬영본에서 검증해야 합니다.</p></div></details><details class="hs20-fold" id="hs20-fold-validation" data-expand="validation">
+ <summary><span class="hs20-stamp">선형 SVM</span><span class="hs20-copy"><strong>저장 촬영본 30건의 학습 조건별 판정 비교</strong><small>정답 18건 → 27건 → 28건 · 가중치 조정에도 사용한 개발용 자료</small></span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+ <div class="hs20-fold-in " id="validation" role="group" aria-label="저장 촬영본 30건의 학습 조건별 판정 비교" tabindex="-1"><p>물체를 먼저 찾고 내부의 스펙트럼으로 재질을 분류했습니다. 12월 7일 촬영분으로 학습한 조건에 10일 촬영분을 추가한 뒤, 기존 자료에 주는 가중치를 바꿨습니다.</p>
+<div class="lab validation">
+   <div class="labhead"><b>학습 조건별 정답 수</b><small>내부 실험 · 선형 SVM</small></div>
+   <div class="grade-layout"><div class="grade-tabs" role="group" aria-label="학습 조건 선택">
+    <button data-grade="0" aria-pressed="false"><span>A</span><div>기존 촬영분</div><strong>18<small> /30</small></strong></button>
+    <button data-grade="1" aria-pressed="false"><span>B</span><div>최근 촬영분 추가</div><strong>27<small> /30</small></strong></button>
+    <button data-grade="2" aria-pressed="true"><span>C</span><div>기존 가중치 ½</div><strong>28<small> /30</small></strong></button>
+   </div><div class="matrixwrap"><div id="matrix"></div><div class="legend" id="legend"></div></div></div>
+   <p class="sample" id="sample" role="status"></p>
+   <p class="method" id="method"></p>
+  </div>
+<p class="hs20-val-note">최근 촬영분을 더하자 정답이 9건 늘었습니다. 기존 촬영분의 가중치를 절반으로 낮추자 PP 03도 맞혔지만, 처음에 맞힌 PP 08은 PS로 판정했습니다.</p><details class="r9note"><summary>촬영본을 학습과 평가에 어떻게 나눴나요?</summary>
+<p>2026년 12월 10일 촬영한 HDPE·PP·PS 각 10건을 사용했습니다. 01~10번 중 한 번호씩, 세 재질의 촬영 3건을 평가할 때 두 날짜에서 같은 번호의 자료를 전부 학습에서 제외했습니다.</p>
+<p>실물 식별자와 생산 로트 기록이 없어 촬영 번호로 나눴습니다. 가중치를 고를 때도 이 자료를 참고했습니다. 수치는 저장본을 재생한 개발 실험에 한정됩니다.</p></details></div>
+</details>
+</section>
+<section class="story" id="runtime" data-short="장비 제어" aria-label="실시간 추론 및 장비 제어" tabindex="-1">
+<div class="hs-kicker hs20-index"><span>05</span>실시간 추론·장비 제어</div>
+<h2>조각의 움직임을 추적해 분출 시점을 맞췄습니다</h2>
+<p>기존 선별기는 감지 후 일정 시간이 지나면 공기를 쏘기 때문에 마찰로 느려지거나 구르는 조각을 놓쳤습니다. 각 조각의 움직임을 추적해 분출구에 도달할 때 공기를 쏘도록 바꿨습니다.</p>
+<p class="v30-shape">여러 카메라에서 보낸 재질 판정이 어떤 조각의 것인지 찾아야 했습니다. 먼저 윤곽을 검출한 뒤 크기가 비슷한 조각을 찾고, 진행 방향을 따라 앞뒤 순서를 확인했습니다. 판정이 도착한 순서가 다르면 조각의 형상을 다시 대조했습니다.</p>
+<figure class="match30" id="object-mapping" aria-labelledby="mapping-title">
+ <div class="match30-top">
+  <h3 id="mapping-title">카메라별 AI 판정과 물체 연결 <small>동작 예시</small></h3>
+  <div class="match30-options" role="group" aria-label="두 물체의 재질 판정 결과가 도착하는 순서">
+   <button type="button" data-arrival="0" aria-pressed="false">A 판정 먼저</button>
+   <button type="button" data-arrival="1" aria-pressed="true">B 판정 먼저</button>
+  </div>
+ </div>
+ <div class="match30-grid">
+  <div class="match30-track" aria-label="진행 방향을 기준으로 A가 앞서고 B가 뒤따릅니다">
+   <div class="match30-key"><b>추적 중인 조각</b><span>진행 방향 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+   <div class="match30-belt" aria-hidden="true">
+    <span class="part30 p-b">B</span>
+    <span class="part30 p-a">A</span>
+   </div>
+  </div>
+  <div class="match30-rows">
+   <div class="match30-key"><b>판정 도착 순서</b><span id="match-basis">형상 재확인</span></div>
+   <ol id="arrival-rows">
+    <li data-result="a"><span class="arr30-pos">두 번째</span><i aria-hidden="true" class="part30 p-a"></i><b>PP</b><span class="arr30-arr" aria-hidden="true"></span><strong>조각 A</strong></li>
+    <li data-result="b"><span class="arr30-pos">첫 번째</span><i aria-hidden="true" class="part30 p-b"></i><b>PS</b><span class="arr30-arr" aria-hidden="true"></span><strong>조각 B</strong></li>
+   </ol>
+  </div>
+ </div>
+ <figcaption id="arrival-note" aria-live="polite" aria-atomic="true">A가 앞서지만 B의 결과가 먼저 도착했습니다. 형상을 다시 대조해 PS 판정을 B에 연결합니다.</figcaption>
+</figure>
+<div class="lab belt-lab" id="signal-check">
+   <div class="labhead"><b>같은 조각을 여러 번 감지할 때</b><small>중복 신호 방지 예시</small></div>
+   <div class="labtools"><div class="toggle" role="group" aria-label="조각 수"><button data-pieces="1" aria-pressed="true">한 조각</button><button data-pieces="2" aria-pressed="false">두 조각</button></div><label class="switch"><input type="checkbox" id="dedup" checked><i></i>중복 신호 제거</label></div>
+   <div class="frames" id="frames" aria-hidden="true"></div>
+   <div class="belt-out"><div><span>검출</span><b>4<small>회</small></b></div><div><span>제어 신호</span><b class="blue" id="pulses">1<small>회</small></b></div><p id="pulseSummary" role="status"></p></div>
+  </div>
+
+</section>
+<section class="story" id="tests" data-short="현장 시험" aria-label="현장 적용 및 공인시험" tabindex="-1">
+<div class="hs-kicker hs20-index"><span>06</span>현장 적용·공인시험</div>
+<h2>선별기 납품과 현장 성능 검증</h2>
+<div class="v30-field" id="deployment" tabindex="-1">
+<div><h3>나송 납품 · 생활 플라스틱 선별</h3><p>PP·PS·HDPE·PET·ABS·LDPE 등을 구분하도록 소프트웨어를 구현했습니다. 고객사에 설치한 선별기를 시범 가동하고, 통합관제에서 현장 데이터를 수신했습니다.</p></div>
+<div><h3>Specim FX17e</h3><p>근적외선 900–1,700 nm · 기본 224밴드</p><a href="https://www.specim.com/wp-content/uploads/2025/12/Specim-FX17-Technical-Datasheet-08.pdf#page=2" target="_blank" rel="noopener noreferrer">제조사 사양서 ↗</a></div>
+<dl class="v30-fit" aria-label="현장별 조정 항목">
+ <div><dt>수집과 보정</dt><dd>촬영 환경에 맞춰 수집 설정을 바꾸고 Dark·White 기준값을 다시 설정했습니다.</dd></div>
+ <div><dt>모델과 추적</dt><dd>대상 재질에 맞게 모델을 튜닝하고 조각의 움직임에 맞춰 추적·분출 시점을 조정했습니다.</dd></div>
+ <div><dt>장비 구동</dt><dd>현장 설비에 맞춰 인버터와 서보의 동작 알고리즘을 조정했습니다.</dd></div>
+</dl></div>
+<div class="r9testhead"><b>2025 · 진천</b><span>한국산업기술시험원 현장시험</span></div><div class="numbers "><div><small>재질 판별</small><strong>50<em> / 50개</em></strong><p>HDPE 20개, ABS 15개, PS 15개를 모두 맞혔습니다.</p></div><div><small>선별작업속도 · 환산</small><strong>288<em>개/분</em></strong><p>시료 50개를 인식한 10.4초를 분당 수량으로 환산했습니다.</p></div><div><small>연속 가동</small><strong>8<em>시간</em> 33<em>분</em></strong><p>연속 가동 시간은 현장 영상으로 확인했습니다.</p></div></div><div class="r9testhead"><b>2026 · 음성</b><span>한국산업기술시험원 시험 결과표</span></div><div class="numbers "><div><small>블랙 폐플라스틱 선별 정확도</small><strong>99<em> / 100개</em></strong><p>PP·PE·PET·PS 각 25개 중 PET 1개를 놓쳤습니다.</p></div><div><small>이종 센서 데이터 정합 · 평균</small><strong>2<em>ms</em></strong><p>RGB·근적외선·중적외선 데이터를 하나의 텐서로 합치는 시간만 79회 측정했습니다.</p></div><div><small>복합 폐기물 재질 분류</small><strong>10<em>종</em></strong><p>혼합 폐기물 샘플에서 시스템이 식별한 재질 종류의 수입니다.</p></div></div>
+<p class="r9source">시험별로 시료와 측정 항목이 다릅니다. 2026년 12월 모델 비교는 별도의 개발 실험입니다.</p>
+<div class="project-practice" id="sensor-coaching" tabindex="-1"><b>인턴 지도에서 사내 시험 환경 구축까지</b><p>인턴에게 4개월간 Python과 Git 기초부터 카메라 연동까지 지도했습니다. 마지막 달에는 인턴이 RGB 촬영·분류 앱과 API를 구현했고, 같은 소형 라인에서 초분광은 별도 프로그램으로 시험했습니다. 주 1회 이상 진천에 가서 하던 센서 시험 대부분을 사내로 옮겼습니다.</p></div>
+</section>
+</article>
+<template data-view-slot="monitoring"></template>
+<template data-view-slot="webai"></template>
+<template data-view-slot="parking"></template>
+<template data-view-slot="campus"></template>
+
+</main>
+ <div class="wrap next-wrap"><a class="next" id="next" href="/projects/industrial-monitoring/"><small>다음 챕터</small><span id="next-title">산업 설비 통합관제와 원격 제어</span><svg class="ic"><use href="#i-arrow"/></svg></a></div>
+</div>
+<footer id="contact"><div class="wrap">
+ <div class="foot-row"><div><p class="contact-label">연락처</p><h2>김진산 <span>AI·SW 개발팀장</span></h2></div><div class="email-row"><a href="mailto:yug6789@naver.com">yug6789@naver.com <svg class="ic"><use href="#i-go"/></svg></a><button class="copy" aria-label="이메일 주소 복사" type="button" id="copy"><svg class="ic"><use href="#i-copy"/></svg></button><span class="copied" id="copy-status" role="status"></span></div></div>
+ <div class="foot-base"><a class="link" rel="me" href="https://github.com/JinSan-RM" aria-label="김진산 GitHub 프로필">© 2026 Jinsan Kim · GitHub <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a><a class="link" href="/">처음으로 <svg class="ic up"><use href="#i-down"/></svg></a></div>
+</div></footer>
+<dialog id="screenViewer" aria-labelledby="screen-title">
+ <div class="dialog-top"><b id="screen-title" aria-live="polite">홈 화면</b><button type="button" id="close-viewer" aria-label="확대 화면 닫기" autofocus><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+ <div class="dialog-scroll" tabindex="0" aria-label="아래로 스크롤해 화면 전체 보기"></div>
+ <div class="dialog-base"><button type="button" data-view="-1" class="link"><svg class="ic turn" aria-hidden="true"><use href="#i-arrow"/></svg>이전</button><span id="view-index" aria-live="polite"></span><button type="button" data-view="1" class="link">다음<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+</dialog>
+<dialog id="r9-index" aria-labelledby="index-name">
+<div class="r9th"><h2 id="index-name">목차 <small>01 — 09</small></h2><button autofocus class="close-r9" data-close="r9-index" aria-label="목차 닫기"><svg class="ic " aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+<nav class="r9tlist" aria-label="전체 9개 챕터"><a class="r9tocrow" data-chapter="home" href="/"><span>01</span><div><b>소개 및 경력</b><small>김진산 · AI·SW 개발팀장</small></div><svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a><a class="r9tocrow" data-chapter="spectral" href="/projects/hyperspectral-sorting/"><span>02</span><div><b>초분광 AI</b><small>초분광 AI 선별 시스템</small></div><svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a><a class="r9tocrow" data-chapter="monitoring" href="/projects/industrial-monitoring/"><span>03</span><div><b>산업용 사물인터넷</b><small>산업 설비 통합관제 시스템</small></div><svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a><a class="r9tocrow" data-chapter="webai" href="/projects/zaemit/"><span>04</span><div><b>생성형 AI</b><small>ZgAI · Zaemit 웹사이트 생성 AI 엔진</small></div><svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a><a class="r9tocrow" data-chapter="parking" href="/projects/license-plate-recognition/"><span>05</span><div><b>컴퓨터 비전</b><small>차량번호 인식과 주차관제</small></div><svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a><a class="r9tocrow" data-chapter="campus" href="/projects/ai-sw-campus/"><span>06</span><div><b>풀스택 개발</b><small>AI·SW CAMPUS</small></div><svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a><a class="r9tocrow" data-chapter="teaching" href="/#teaching"><span>07</span><div><b>강의 및 강사 활동</b><small>부트캠프 주강사 · 기업·대학 출강 · 프로젝트 지도</small></div><svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a><a class="r9tocrow" data-chapter="other" href="/#other"><span>08</span><div><b>기타 프로젝트</b><small>외주 개발과 데이터 사업</small></div><svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a><a class="r9tocrow" data-chapter="achievements" href="/#achievements"><span>09</span><div><b>논문·특허·수상</b><small>공동 연구 · 특허 출원 · 프로젝트 수상</small></div><svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a></nav>
+<div class="r9tf"><a href="/#profile">경력과 기술 <svg class="ic " aria-hidden="true"><use href="#i-down"/></svg></a><a href="/#contact">연락하기 <svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a></div>
+</dialog>
+<dialog id="r9-zoom" aria-labelledby="zoom-title">
+<div class="r9th"><b id="zoom-title">개발 화면</b><button class="close-r9" data-close="r9-zoom" aria-label="화면 닫기" autofocus><svg class="ic " aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+<div id="full-view" tabindex="0" aria-label="개발 화면 확대 보기"><img alt=""></div>
+<div class="r9tf"><button type="button" data-slide="-1" class="link"><svg class="ic turn" aria-hidden="true"><use href="#i-arrow"/></svg> 이전</button><button type="button" id="pixel" aria-pressed="false">원본 크기</button><span id="zoom-page"></span><button type="button" data-slide="1" class="link">다음 <svg class="ic " aria-hidden="true"><use href="#i-arrow"/></svg></button></div></dialog><script src="/assets/site/portfolio.5c2e60b3c7.js"></script>
+</body></html>

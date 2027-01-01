@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f9fc">
+<meta name="description" content="김진산이 개발한 위븐의 웹사이트 생성 AI 엔진입니다. 참고 사이트를 분석하는 ZgAI와 프롬프트·PDF로 페이지를 만드는 Zaemit의 블록 추천, 문구 검증과 부분 재생성 방식을 소개합니다.">
+<title>ZgAI·Zaemit 웹사이트 생성 AI 엔진 | 김진산</title>
+<link rel="canonical" href="https://jinsan-rm.github.io/projects/zaemit/">
+<link rel="me" href="https://github.com/JinSan-RM">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/extrabold.2b28fc941c.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="author" content="김진산">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="김진산 포트폴리오">
+<meta property="og:title" content="ZgAI·Zaemit 웹사이트 생성 AI 엔진 | 김진산">
+<meta property="og:description" content="김진산이 개발한 위븐의 웹사이트 생성 AI 엔진입니다. 참고 사이트를 분석하는 ZgAI와 프롬프트·PDF로 페이지를 만드는 Zaemit의 블록 추천, 문구 검증과 부분 재생성 방식을 소개합니다.">
+<meta property="og:url" content="https://jinsan-rm.github.io/projects/zaemit/">
+<meta property="og:image" content="https://jinsan-rm.github.io/preview.jpg">
+<meta property="og:image:secure_url" content="https://jinsan-rm.github.io/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="김진산 AI·SW 개발팀장 포트폴리오. AI 모델 설계부터 장비 제어까지, 초분광 AI 선별기 모형.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ZgAI·Zaemit 웹사이트 생성 AI 엔진 | 김진산">
+<meta name="twitter:description" content="김진산이 개발한 위븐의 웹사이트 생성 AI 엔진입니다. 참고 사이트를 분석하는 ZgAI와 프롬프트·PDF로 페이지를 만드는 Zaemit의 블록 추천, 문구 검증과 부분 재생성 방식을 소개합니다.">
+<meta name="twitter:image" content="https://jinsan-rm.github.io/preview.jpg">
+<meta name="twitter:image:alt" content="김진산 AI·SW 개발팀장 포트폴리오. AI 모델 설계부터 장비 제어까지, 초분광 AI 선별기 모형.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://jinsan-rm.github.io/#website","url":"https://jinsan-rm.github.io/","name":"김진산 포트폴리오","alternateName":"Jinsan Kim","inLanguage":"ko-KR","author":{"@id":"https://jinsan-rm.github.io/#jinsan-kim"}},{"@id":"https://jinsan-rm.github.io/projects/zaemit/#page","url":"https://jinsan-rm.github.io/projects/zaemit/","name":"ZgAI·Zaemit 웹사이트 생성 AI 엔진 | 김진산","description":"김진산이 개발한 위븐의 웹사이트 생성 AI 엔진입니다. 참고 사이트를 분석하는 ZgAI와 프롬프트·PDF로 페이지를 만드는 Zaemit의 블록 추천, 문구 검증과 부분 재생성 방식을 소개합니다.","inLanguage":"ko-KR","isPartOf":{"@id":"https://jinsan-rm.github.io/#website"},"@type":"WebPage","author":{"@type":"Person","@id":"https://jinsan-rm.github.io/#jinsan-kim","name":"김진산","alternateName":"Jinsan Kim","url":"https://jinsan-rm.github.io/","sameAs":["https://github.com/JinSan-RM"],"jobTitle":"AI·SW 개발팀장","worksFor":{"@type":"Organization","name":"위드위"},"knowsAbout":["컴퓨터 비전","초분광 영상 분석","머신러닝","산업 설비 제어","생성형 AI"]},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"김진산 포트폴리오","item":"https://jinsan-rm.github.io/"},{"@type":"ListItem","position":2,"name":"ZgAI·Zaemit 웹사이트 생성 AI 엔진","item":"https://jinsan-rm.github.io/projects/zaemit/"}]}}]}</script>
+
+<link rel="stylesheet" href="/assets/site/style.019e35333d.css">
+</head>
+<body data-active-page="webai" class="reading">
+<a class="skip" href="/projects/zaemit/#zaemit">프로젝트 본문으로 바로 가기</a>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs><filter id="shadowFix" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="table" tableValues="0 .012 .04 .074 .101 .127 .15 .18 .235 .29 1"/></feComponentTransfer></filter></defs>
+<symbol id="i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><path stroke="none" fill="currentColor" d="M9.6 7.4v9.2l7-4.6z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 5V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h.7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 13h12v8H6zM16 10.5h2"/></symbol>
+</svg>
+<header class="header" id="header">
+<div class="wrap navbar">
+ <a class="brand" href="/" aria-label="김진산 첫 화면"><b>JINSAN KIM</b></a>
+<nav class="desktop" aria-label="주요 메뉴"><a href="/#work">프로젝트</a><a href="/#profile">경력</a><a href="/#teaching">강의</a><a href="/#other">외주·데이터</a><a href="/#achievements">연구·수상</a></nav><button type="button" data-index aria-haspopup="dialog" aria-label="전체 9개 챕터 열기"><svg class="ic" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.6M3 12h.6M3 18h.6"/></svg>목차 <span>09</span></button>
+ <a class="get" href="/#contact">연락하기 <svg class="ic"><use href="#i-go"/></svg></a>
+
+</div>
+
+</header>
+<template data-view-slot="home"></template>
+
+<div id="detail">
+ <div class="casebar"><div class="wrap"><a class="link" href="/#work" data-back><svg class="ic turn"><use href="#i-arrow"/></svg>프로젝트</a><nav id="chapters" aria-label="이 장의 목차"><a href="/projects/zaemit/#zaemit">개요</a><a href="/projects/zaemit/#engine">생성 구조</a><a href="/projects/zaemit/#fields">문구 검증</a><a href="/projects/zaemit/#zgaidemo">블록 매칭</a><a href="/projects/zaemit/#wireframe">I2W</a><a href="/projects/zaemit/#chatbot">답변 검증</a></nav><div class="bar-right"><button type="button" data-index aria-haspopup="dialog" aria-label="전체 9개 챕터 열기"><svg class="ic" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.6M3 12h.6M3 18h.6"/></svg>목차 <span>09</span></button><button class="link print" type="button" data-print><svg class="ic"><use href="#i-print"/></svg>인쇄</button><span id="case-index">04 / 09</span></div></div></div>
+ <main class="wrap case-body" id="case-body"><template data-view-slot="spectral"></template>
+<template data-view-slot="monitoring"></template>
+<article class="case case-04" id="webai">
+
+<section class="story screens-first case-head" id="zaemit" data-short="개요" aria-label="위븐 · AI연구소 선임연구원" tabindex="-1">
+<div class="za-key"><span>01</span>위븐 · AI연구소 선임연구원</div>
+<h1 tabindex="-1">ZgAI · Zaemit 웹사이트 생성 AI 엔진</h1>
+<div class="engine-intro">
+ <p class="lede"><strong>ZgAI</strong><span>참고 사이트의 화면을 분석해 비슷한 레이아웃의 편집용 블록을 조립합니다.</span></p>
+ <p class="lede"><strong>Zaemit</strong><span>프롬프트나 PDF를 읽고 웹페이지·쇼핑몰의 섹션별 문구와 이미지를 생성합니다.</span></p>
+</div>
+<dl class="case-meta">
+ <div><dt>담당</dt><dd>두 엔진 설계·개발 및 서비스 적용</dd></div>
+ <div><dt>핵심 기술</dt><dd>객체 검출 · OCR · 유사도 분석 · RAG · 블록 추천</dd></div>
+ <div><dt>재직 기간</dt><dd>2023.07 — 2025.04</dd></div>
+</dl>
+<div class="za-links"><a href="/projects/zaemit/#fields">오류 문구만 재생성<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="/projects/zaemit/#zgaidemo">블록 매칭 방식 변경<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="/projects/zaemit/#wireframe">I2W 재귀 알고리즘<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+<div class="r9movie"><div class="movie-aside"><span class="r9category">Zaemit · 제품 시연</span>
+<h2>PDF로 만든<br> 기업 웹사이트</h2>
+<p>소개서 속 ‘행복한 소통으로 고객의 가치에 기여한다’가 ‘소통으로 가치를 높여드립니다’라는 첫 화면 문구로 바뀝니다.</p>
+<div class="time-picks" role="group" aria-label="영상의 해당 장면 보기">
+<button type="button" data-time="2.1" aria-pressed="false"><span>00:02</span>소개서 분석</button>
+<button type="button" data-time="4.8" aria-pressed="false"><span>00:04</span>섹션 배치</button>
+<button type="button" data-time="6.5" aria-pressed="false"><span>00:06</span>생성된 페이지</button>
+<button type="button" data-time="10.1" aria-pressed="false"><span>00:10</span>문구 직접 수정</button>
+</div></div>
+<figure class="video"><video src="/assets/video/zaemit.3eb26c5ec6.mp4" controls muted playsinline preload="none" poster="/assets/home/generation-preview.86cf90e4a3.png" aria-label="회사 소개서 원문과 Zaemit에서 만든 웹사이트의 비교 영상">브라우저에서 시연 영상을 재생할 수 없습니다.</video><figcaption>Zaemit 제품 영상 · 14.5초 편집본</figcaption></figure></div>
+
+</section>
+<section class="story" id="engine" data-short="생성 구조" tabindex="-1"><div class="za-key"><span>02</span>아키텍처</div><h2>블록 선택의 기준은 화면 구조와 콘텐츠입니다</h2>
+<p>사용자가 완성한 페이지를 직접 수정할 수 있도록 두 엔진 모두 편집기의 블록을 사용했습니다. ZgAI는 요소의 배치가 비슷한 블록을, Zaemit은 생성한 콘텐츠가 각 필드에 맞는 블록을 선택합니다.</p>
+<figure class="r9flow"><figcaption><b>입력부터 웹페이지 조립까지</b><span>위븐 AI연구소</span></figcaption><div class="r9lane"><div class="r9lanename">ZgAI</div><div class="r9node"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2z M2 9h20 M6 6.5h.3 M9 6.5h.3 M10 9v11"/></svg><strong>화면 수집</strong><small>URL 입력 · 화면 캡처</small></div><div class="r9node"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H3v5 M3 16v5h5 M16 21h5v-5 M21 8V3h-5 M7 9h10v6H7z"/></svg><strong>영역 분석</strong><small>객체 검출 · OCR</small></div><div class="r9node"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h5v5H3z M16 3h5v5h-5z M16 16h5v5h-5z M8 7.5h4V5h4 M12 7v11.5h4"/></svg><strong>블록 매칭</strong><small>요소 배치 · SSIM · ORB</small></div><div class="r9node"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h5v5H3z M3 15h5v5H3z M12 5h9 M12 8h6 M12 16h9 M12 19h6"/></svg><strong>블록 조립</strong><small>편집 가능한 사이트</small></div></div><div class="r9lane"><div class="r9lanename">Zaemit</div><div class="r9node"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M8 12h8 M8 16h6"/></svg><strong>프롬프트·PDF</strong><small>목적 · 요구사항 추출</small></div><div class="r9node"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h5v5H3z M3 15h5v5H3z M12 5h9 M12 8h6 M12 16h9 M12 19h6"/></svg><strong>섹션별 생성</strong><small>RAG · 문구 검증</small></div><div class="r9node"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2z M2 9h20 M6 6.5h.3 M9 6.5h.3 M10 9v11"/></svg><strong>블록 추천</strong><small>추천 API · 필드 연결</small></div><div class="r9node"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 15 11-11 5 5-11 11-6 1z M13 6l5 5 M14 20h7"/></svg><strong>페이지 조립</strong><small>웹페이지 · 쇼핑몰</small></div></div></figure>
+<div class="za-engine-notes">
+ <div><h3>ZgAI <span>화면 분석 모델</span></h3><p>웹페이지의 이미지와 글자 영역을 검출하도록 학습 데이터를 수집·가공하고 모델을 학습시켰습니다. 검출 영역의 겹침을 정리한 뒤 OCR 결과와 좌표를 블록 매칭에 사용했습니다.</p></div>
+ <div><h3>Zaemit <span>추천 API와 편집</span></h3><p>추천 API를 개발해 각 블록의 제목과 본문에 생성한 내용을 연결했습니다. 페이지의 주제와 주변 문구를 바탕으로 이미지를 만들고, 대화로 수정할 수 있게 했습니다.</p></div>
+</div>
+</section>
+<section class="story" id="fields" data-short="문구 검증" tabindex="-1"><div class="za-key"><span>03</span>Zaemit · 생성 결과 검증</div><h2>오류가 있는 문구만 다시 생성합니다</h2>
+<p>기업·업종 정보를 검색해 섹션별 제목과 본문을 생성하는 RAG를 구현했습니다. EEVE와 Gemma를 비교하면서 응답 형식이 맞아도 한국어 페이지에 영어가 섞이거나 여러 섹션에 같은 문장이 반복되는 경우를 확인했습니다.</p>
+<figure class="za-retry">
+ <figcaption><strong>필드별 재생성 예시</strong><span>기업 소개 페이지 · 한국어</span></figcaption>
+ <div class="za-line za-columns" aria-hidden="true"><span>입력 항목</span><span>첫 생성 결과</span><span>처리</span><span>편집기에 전달할 문구</span></div>
+ <div class="za-line"><b>제목</b><span>소통으로 가치를 높여드립니다</span><em>유지</em><span>소통으로 가치를 높여드립니다</span></div>
+ <div class="za-line"><b>본문</b><span>고객에게 전할 메시지를 함께 설계합니다</span><em>유지</em><span>고객에게 전할 메시지를 함께 설계합니다</span></div>
+ <div class="za-line za-changed"><b>버튼 문구</b><span lang="en">Learn more</span><em>재생성</em><strong>서비스 알아보기</strong></div>
+</figure>
+<div class="za-follow"><span>재생성 범위</span><p>버튼 문구 하나를 고치다가 정상인 제목과 본문까지 바뀌지 않도록, 검사를 통과하지 못한 필드만 다시 생성했습니다.</p></div>
+</section>
+<section class="story" id="zgaidemo" data-short="블록 매칭" tabindex="-1"><div class="za-key"><span>04</span>ZgAI · 화면 분석</div><h2>상품 목록과 배너를 어떻게 구분할까?</h2>
+<p>사진 두 장에 같은 이미지 태그가 붙어도 아래에 가격이 반복되면 상품 목록이고, 슬라이드 표시가 있으면 배너일 수 있습니다. 기존에는 태그로 후보를 골랐습니다. 저는 요소의 위치와 역할에 가중치를 줘 후보를 비교하도록 바꿨습니다.</p>
+<div class="lab zlab">
+  <div class="labhead"><b>사진 두 장, 서로 다른 블록</b><small>쇼핑몰 예시</small></div>
+  <div class="toggle" role="group" aria-label="블록 비교"><button aria-pressed="true" data-look="0">상품명과 가격 표시</button><button aria-pressed="false" data-look="1">슬라이드 표시</button></div>
+  <div class="shop-compare"><div class="mini-store" id="mini-store"><b>ÉCLAIR.</b><div class="goods"><figure><div><img src="/assets/generation/lamp-blue.1c0856b111.webp" alt="코발트색 조명" loading="lazy"></div><figcaption>코발트 조명　₩65,000</figcaption></figure><figure><div><img src="/assets/generation/lamp-orange.b165ddc878.webp" alt="오렌지색 조명" loading="lazy"></div><figcaption>오렌지 조명　₩59,000</figcaption></figure></div><div class="store-nav" aria-hidden="true">●　○　○</div></div>
+  <div role="status"><span class="micro">블록 선택 결과</span><h3 id="block-title">상품 목록</h3><p id="block-text">각 사진 아래에 이름과 가격이 반복됩니다. 각 상품을 따로 편집할 수 있는 목록 블록을 선택합니다.</p></div></div>
+ </div>
+<section class="za-paper" id="research" aria-label="블록 매칭 연구와 서비스 적용" tabindex="-1">
+ <div><h3>구조와 특징점을 함께 비교</h3><p>참고 화면과 각 후보의 구조 유사도는 SSIM으로 측정하고, ORB로 추출한 특징점의 대응 관계도 비교했습니다. 두 방법을 결합해 ZgAI의 블록 선택에 적용했습니다.</p></div>
+ <div><b>공동 연구 · 2024</b><a href="/#papers" class="chaplink">웹페이지 분석과 구조 유사도 논문 2편 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+</section>
+</section>
+
+<section class="story" id="wireframe" data-short="I2W" tabindex="-1">
+<div class="za-key"><span>05</span>Image to Web · 반응형 편집기</div>
+<h2>재귀 알고리즘으로 화면 구조와 여백을 복원합니다</h2>
+<p>이미지와 텍스트의 검출 좌표를 편집 가능한 그리드로 바꾸는 알고리즘을 Python으로 구현했습니다. 요소의 부모·자식 관계와 각 요소의 왼쪽·위쪽 여백을 계산한 뒤 그 결과를 편집기에 전달했습니다.</p>
+<figure class="i24-figure" id="i2w-example" data-focus="2" aria-labelledby="i24-heading">
+ <figcaption><strong id="i24-heading">I2W · Python 재귀 처리</strong><span>상품 한 개의 세로 좌표 예시 · px</span></figcaption>
+ <div class="i24-panels">
+  <div class="i24-column">
+   <h3><span>01</span> 포함 관계를 따라 계층 구성</h3>
+   <p>큰 영역 안에 들어가는 요소를 자식으로 묶습니다. 각 자식 안에서 같은 검사를 반복하고, 더 이상 포함된 요소가 없으면 멈춥니다.</p>
+   <div class="i24-map" role="img" aria-label="섹션 안에 상품 영역이 있고 그 안에 이미지와 상품명이 있습니다. 섹션 위쪽은 0, 상품 위쪽은 20, 이미지 위쪽은 32, 아래쪽은 112, 상품명 위쪽은 120입니다.">
+    <div class="i24-frame"><div class="i24-tag">섹션 <small>0</small></div>
+     <div class="i24-product" data-node="0"><div class="i24-tag">상품 <small>20</small></div>
+      <div class="i24-image" data-node="1"><b>이미지</b><span>32</span><span>112</span></div>
+      <div class="i24-text" data-node="2">상품명 <span>120</span></div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="i24-column">
+   <h3><span>02</span> 계층을 다시 순회해 여백 계산</h3>
+   <p>첫 요소는 부모의 시작점, 이후 요소는 바로 앞 요소의 끝점부터 거리를 잽니다. 하위 묶음에 들어갈 때마다 기준점을 새로 잡습니다.</p>
+   <div class="i24-rows" role="group" aria-label="여백을 계산할 요소 선택">
+    <button class="i24-pick" type="button" aria-pressed="false" data-item="0"><b>상품</b><small>섹션 위쪽 기준</small><span>20 − 0</span><strong>20 px</strong></button>
+    <button class="i24-pick" type="button" aria-pressed="false" data-item="1"><b>이미지</b><small>상품 위쪽 기준</small><span>32 − 20</span><strong>12 px</strong></button>
+    <button class="i24-pick" type="button" aria-pressed="true" data-item="2"><b>상품명</b><small>이미지 아래쪽 기준</small><span>120 − 112</span><strong>8 px</strong></button>
+   </div>
+  </div>
+ </div>
+</figure>
+<div class="i24-real"><h3>모바일에서 상품 순서가 뒤섞인 이유</h3>
+<p>PC의 3열 와이어프레임을 모바일 2열로 줄이자 3번보다 4번 상품이 먼저 나타났습니다. 편집기에서 사진과 설명을 한 상품으로 묶고, 상품 단위로 줄을 바꾸도록 수정했습니다.</p></div>
+<div class="za-wire">
+ <div class="za-shots"><span class="za-legacy-label">배치 오류를 확인한 편집기 화면</span>
+ <figure data-gallery="za23-3"><figcaption>PC · 3열 원본</figcaption><div class="r9stage" style="--z-ratio:1629/1151"><button type="button" class="r9shot" aria-label="PC 편집기에서 첫 번째 세로 열 전체가 선택된 화면 확대"><img width="1629" height="1151" alt="PC 편집기에서 첫 번째 세로 열 전체가 선택된 화면" src="/assets/generation/editor-desktop.3924a69c4c.png" loading="lazy"><span class="r9lens" aria-hidden="true">＋ 확대</span></button></div></figure>
+ <figure data-gallery="za23-4"><figcaption>모바일 · 2열 전환 시</figcaption><div class="r9stage" style="--z-ratio:564/1071"><button type="button" class="r9shot" aria-label="모바일 편집기에서 1번과 2번 아래에 4번과 5번 상품이 배치된 화면 확대"><img width="564" height="1071" alt="모바일 편집기에서 1번과 2번 아래에 4번과 5번 상품이 배치된 화면" src="/assets/generation/editor-mobile.4f1e04dc14.png" loading="lazy"><span class="r9lens" aria-hidden="true">＋ 확대</span></button></div></figure>
+ </div>
+ <aside><h3>모바일 배치 순서 비교</h3>
+ <div class="za-unit"><div><b>기존 · 세로 열 전체</b><p>PC 화면의 첫 열이 통째로 이동해 1번 아래에 4번이 남았습니다.</p></div><span class="za-sort" role="img" aria-label="기존 배치 예시. 첫 줄 1, 2번 다음 줄 4, 5번"><i>1</i><i>2</i><i>4</i><i>5</i></span></div>
+ <div class="za-unit"><div><b>변경 · 상품 한 개</b><p>사진과 설명을 한 단위로 묶어 상품 순서대로 줄을 바꿉니다.</p></div><span class="za-sort" role="img" aria-label="변경한 배치 예시. 첫 줄 1, 2번 다음 줄 3, 4번"><i>1</i><i>2</i><i>3</i><i>4</i></span></div>
+ </aside>
+</div>
+</section>
+<section class="story" id="chatbot" data-short="답변 검증" tabindex="-1"><div class="za-key"><span>06</span>ZgAI · 고객지원 챗봇</div><h2>챗봇이 안내한 메뉴와 주소가 맞는지 검증했습니다</h2>
+<p>HyperCLOVA 기반 챗봇의 답변 30건을 기준 답변과 대조했습니다. 설명이 맞더라도 사용자가 실제로 메뉴를 찾아가거나 결제할 수 있는지 따로 확인했습니다.</p>
+<div class="za-cases">
+ <div><span>부분 일치</span><h3>도메인 연결</h3><p>필요한 작업을 설명했지만 ‘내 사이트 보기 → 사이트 관리 → 도메인 연결’ 경로가 틀렸습니다.</p></div>
+ <div><span>오답</span><h3>사이트 이용 기간 연장</h3><p>사이트 만료 화면에서 결제로 이어져야 하는데 다른 주소를 안내했습니다.</p></div>
+</div>
+<div class="za-follow"><span>설계 변경</span><p>질문에 관련된 도움말과 실제 메뉴 경로를 검색한 다음 그 결과를 근거로 답하도록 바꿨습니다.</p></div>
+</section></article>
+<template data-view-slot="parking"></template>
+<template data-view-slot="campus"></template>
+
+</main>
+ <div class="wrap next-wrap"><a class="next" id="next" href="/projects/license-plate-recognition/"><small>다음 챕터</small><span id="next-title">차량번호 인식과 주차관제 시스템</span><svg class="ic"><use href="#i-arrow"/></svg></a></div>
+</div>
+<footer id="contact"><div class="wrap">
+ <div class="foot-row"><div><p class="contact-label">연락처</p><h2>김진산 <span>AI·SW 개발팀장</span></h2></div><div class="email-row"><a href="mailto:yug6789@naver.com">yug6789@naver.com <svg class="ic"><use href="#i-go"/></svg></a><button class="copy" aria-label="이메일 주소 복사" type="button" id="copy"><svg class="ic"><use href="#i-copy"/></svg></button><span class="copied" id="copy-status" role="status"></span></div></div>
+ <div class="foot-base"><a class="link" rel="me" href="https://github.com/JinSan-RM" aria-label="김진산 GitHub 프로필">© 2026 Jinsan Kim · GitHub <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a><a class="link" href="/">처음으로 <svg class="ic up"><use href="#i-down"/></svg></a></div>
+</div></footer>
+<dialog id="screenViewer" aria-labelledby="screen-title">
+ <div class="dialog-top"><b id="screen-title" aria-live="polite">홈 화면</b><button type="button" id="close-viewer" aria-label="확대 화면 닫기" autofocus><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+ <div class="dialog-scroll" tabindex="0" aria-label="아래로 스크롤해 화면 전체 보기"></div>
+ <div class="dialog-base"><button type="button" data-view="-1" class="link"><svg class="ic turn" aria-hidden="true"><use href="#i-arrow"/></svg>이전</button><span id="view-index" aria-live="polite"></span><button type="button" data-view="1" class="link">다음<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+</dialog>
+<dialog id="r9-index" aria-labelledby="index-name">
+<div class="r9th"><h2 id="index-name">목차 <small>01 — 09</small></h2><button autofocus class="close-r9" data-close="r9-index" aria-label="목차 닫기"><svg class="ic " aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+<nav class="r9tlist" aria-label="전체 9개 챕터"><a class="r9tocrow" data-chapter="home" href="/"><span>01</span><div><b>소개 및 경력</b><small>김진산 · AI·SW 개발팀장</small></div><svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a><a class="r9tocrow" data-chapter="spectral" href="/projects/hyperspectral-sorting/"><span>02</span><div><b>초분광 AI</b><small>초분광 AI 선별 시스템</small></div><svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a><a class="r9tocrow" data-chapter="monitoring" href="/projects/industrial-monitoring/"><span>03</span><div><b>산업용 사물인터넷</b><small>산업 설비 통합관제 시스템</small></div><svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a><a class="r9tocrow" data-chapter="webai" href="/projects/zaemit/"><span>04</span><div><b>생성형 AI</b><small>ZgAI · Zaemit 웹사이트 생성 AI 엔진</small></div><svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a><a class="r9tocrow" data-chapter="parking" href="/projects/license-plate-recognition/"><span>05</span><div><b>컴퓨터 비전</b><small>차량번호 인식과 주차관제</small></div><svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a><a class="r9tocrow" data-chapter="campus" href="/projects/ai-sw-campus/"><span>06</span><div><b>풀스택 개발</b><small>AI·SW CAMPUS</small></div><svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a><a class="r9tocrow" data-chapter="teaching" href="/#teaching"><span>07</span><div><b>강의 및 강사 활동</b><small>부트캠프 주강사 · 기업·대학 출강 · 프로젝트 지도</small></div><svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a><a class="r9tocrow" data-chapter="other" href="/#other"><span>08</span><div><b>기타 프로젝트</b><small>외주 개발과 데이터 사업</small></div><svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a><a class="r9tocrow" data-chapter="achievements" href="/#achievements"><span>09</span><div><b>논문·특허·수상</b><small>공동 연구 · 특허 출원 · 프로젝트 수상</small></div><svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a></nav>
+<div class="r9tf"><a href="/#profile">경력과 기술 <svg class="ic " aria-hidden="true"><use href="#i-down"/></svg></a><a href="/#contact">연락하기 <svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a></div>
+</dialog>
+<dialog id="r9-zoom" aria-labelledby="zoom-title">
+<div class="r9th"><b id="zoom-title">개발 화면</b><button class="close-r9" data-close="r9-zoom" aria-label="화면 닫기" autofocus><svg class="ic " aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+<div id="full-view" tabindex="0" aria-label="개발 화면 확대 보기"><img alt=""></div>
+<div class="r9tf"><button type="button" data-slide="-1" class="link"><svg class="ic turn" aria-hidden="true"><use href="#i-arrow"/></svg> 이전</button><button type="button" id="pixel" aria-pressed="false">원본 크기</button><span id="zoom-page"></span><button type="button" data-slide="1" class="link">다음 <svg class="ic " aria-hidden="true"><use href="#i-arrow"/></svg></button></div></dialog><script src="/assets/site/portfolio.5c2e60b3c7.js"></script>
+</body></html>

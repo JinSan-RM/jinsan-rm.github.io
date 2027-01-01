@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f9fc">
+<meta name="description" content="김진산이 설계하고 개발한 다현장 통합관제 시스템입니다. MQTT 통신, 장비 시계 차이로 거부된 정지 요청의 원인 분석과 현장 재시험, 검출 이력 이관과 알람 복구 과정을 담았습니다.">
+<title>산업 설비 통합관제와 원격 제어 | 김진산</title>
+<link rel="canonical" href="https://jinsan-rm.github.io/projects/industrial-monitoring/">
+<link rel="me" href="https://github.com/JinSan-RM">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/extrabold.2b28fc941c.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="author" content="김진산">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="김진산 포트폴리오">
+<meta property="og:title" content="산업 설비 통합관제와 원격 제어 | 김진산">
+<meta property="og:description" content="김진산이 설계하고 개발한 다현장 통합관제 시스템입니다. MQTT 통신, 장비 시계 차이로 거부된 정지 요청의 원인 분석과 현장 재시험, 검출 이력 이관과 알람 복구 과정을 담았습니다.">
+<meta property="og:url" content="https://jinsan-rm.github.io/projects/industrial-monitoring/">
+<meta property="og:image" content="https://jinsan-rm.github.io/preview.jpg">
+<meta property="og:image:secure_url" content="https://jinsan-rm.github.io/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="김진산 AI·SW 개발팀장 포트폴리오. AI 모델 설계부터 장비 제어까지, 초분광 AI 선별기 모형.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="산업 설비 통합관제와 원격 제어 | 김진산">
+<meta name="twitter:description" content="김진산이 설계하고 개발한 다현장 통합관제 시스템입니다. MQTT 통신, 장비 시계 차이로 거부된 정지 요청의 원인 분석과 현장 재시험, 검출 이력 이관과 알람 복구 과정을 담았습니다.">
+<meta name="twitter:image" content="https://jinsan-rm.github.io/preview.jpg">
+<meta name="twitter:image:alt" content="김진산 AI·SW 개발팀장 포트폴리오. AI 모델 설계부터 장비 제어까지, 초분광 AI 선별기 모형.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://jinsan-rm.github.io/#website","url":"https://jinsan-rm.github.io/","name":"김진산 포트폴리오","alternateName":"Jinsan Kim","inLanguage":"ko-KR","author":{"@id":"https://jinsan-rm.github.io/#jinsan-kim"}},{"@id":"https://jinsan-rm.github.io/projects/industrial-monitoring/#page","url":"https://jinsan-rm.github.io/projects/industrial-monitoring/","name":"산업 설비 통합관제와 원격 제어 | 김진산","description":"김진산이 설계하고 개발한 다현장 통합관제 시스템입니다. MQTT 통신, 장비 시계 차이로 거부된 정지 요청의 원인 분석과 현장 재시험, 검출 이력 이관과 알람 복구 과정을 담았습니다.","inLanguage":"ko-KR","isPartOf":{"@id":"https://jinsan-rm.github.io/#website"},"@type":"WebPage","author":{"@type":"Person","@id":"https://jinsan-rm.github.io/#jinsan-kim","name":"김진산","alternateName":"Jinsan Kim","url":"https://jinsan-rm.github.io/","sameAs":["https://github.com/JinSan-RM"],"jobTitle":"AI·SW 개발팀장","worksFor":{"@type":"Organization","name":"위드위"},"knowsAbout":["컴퓨터 비전","초분광 영상 분석","머신러닝","산업 설비 제어","생성형 AI"]},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"김진산 포트폴리오","item":"https://jinsan-rm.github.io/"},{"@type":"ListItem","position":2,"name":"산업 설비 통합관제와 원격 제어","item":"https://jinsan-rm.github.io/projects/industrial-monitoring/"}]}}]}</script>
+
+<link rel="stylesheet" href="/assets/site/style.019e35333d.css">
+</head>
+<body data-active-page="monitoring" class="reading">
+<a class="skip" href="/projects/industrial-monitoring/#overview">프로젝트 본문으로 바로 가기</a>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs><filter id="shadowFix" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="table" tableValues="0 .012 .04 .074 .101 .127 .15 .18 .235 .29 1"/></feComponentTransfer></filter></defs>
+<symbol id="i-go" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><path stroke="none" fill="currentColor" d="M9.6 7.4v9.2l7-4.6z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15.5 5V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h.7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 13h12v8H6zM16 10.5h2"/></symbol>
+</svg>
+<header class="header" id="header">
+<div class="wrap navbar">
+ <a class="brand" href="/" aria-label="김진산 첫 화면"><b>JINSAN KIM</b></a>
+<nav class="desktop" aria-label="주요 메뉴"><a href="/#work">프로젝트</a><a href="/#profile">경력</a><a href="/#teaching">강의</a><a href="/#other">외주·데이터</a><a href="/#achievements">연구·수상</a></nav><button type="button" data-index aria-haspopup="dialog" aria-label="전체 9개 챕터 열기"><svg class="ic" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.6M3 12h.6M3 18h.6"/></svg>목차 <span>09</span></button>
+ <a class="get" href="/#contact">연락하기 <svg class="ic"><use href="#i-go"/></svg></a>
+
+</div>
+
+</header>
+<template data-view-slot="home"></template>
+
+<div id="detail">
+ <div class="casebar"><div class="wrap"><a class="link" href="/#work" data-back><svg class="ic turn"><use href="#i-arrow"/></svg>프로젝트</a><nav id="chapters" aria-label="이 장의 목차"><a href="/projects/industrial-monitoring/#overview">개요</a><a href="/projects/industrial-monitoring/#path">아키텍처</a><a href="/projects/industrial-monitoring/#clock">원격제어</a><a href="/projects/industrial-monitoring/#retry">검출 수집</a><a href="/projects/industrial-monitoring/#migration">현장 이관</a><a href="/projects/industrial-monitoring/#alarm">알람 복구</a></nav><div class="bar-right"><button type="button" data-index aria-haspopup="dialog" aria-label="전체 9개 챕터 열기"><svg class="ic" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.6M3 12h.6M3 18h.6"/></svg>목차 <span>09</span></button><button class="link print" type="button" data-print><svg class="ic"><use href="#i-print"/></svg>인쇄</button><span id="case-index">03 / 09</span></div></div></div>
+ <main class="wrap case-body" id="case-body"><template data-view-slot="spectral"></template>
+<article class="case case-03" id="monitoring">
+<section class="story screens-first case-head" id="overview" data-short="개요" aria-label="위드위 · AI·SW 개발팀장" tabindex="-1"><div class="mc-key"><span>01</span>위드위 · AI·SW 개발팀장</div>
+<h1 tabindex="-1">산업 설비 통합관제 시스템</h1>
+<p class="lede">주차관제 개발 당시, 현장별로 장비를 관리하느라 하드웨어 문제를 파악하기 어려웠습니다.<br>이 경험을 바탕으로 여러 현장의 폐플라스틱·캔 선별기 상태를 중앙에서 확인하고 제어할 수 있게 설계했습니다.</p>
+<dl class="case-meta"><div><dt>담당</dt><dd>전체 설계 · 핵심 기능 개발 · 현장 검증</dd></div><div><dt>기술</dt><dd>Python · MQTT · FastAPI<span class="mc-techsep"> · </span><span class="mc-techdb">PostgreSQL · Next.js</span></dd></div><div><dt>개발 기록</dt><dd>2026.08 — 2026.12</dd></div></dl>
+<div class="mc-links"><a href="/projects/industrial-monitoring/#clock"><span>현장 제어</span>정지 요청을 막은 시각 차이<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="/projects/industrial-monitoring/#migration"><span>데이터 이관</span>검출 이력 22,559건<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="/projects/industrial-monitoring/#alarm"><span>복구 테스트</span>16분간 연결 중단 재현<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+<div class="r9gallery ctl-gallery" data-gallery="ctl">
+    <div class="r9sidenav"><div class="r9sidetop"><span class="r9category">관제 웹 개발 화면</span><div role="group" class="r9options" aria-label="통합관제 웹 선택"><button type="button" data-gallery-pos="0" aria-pressed="true" aria-controls="ctl-stage"><span>01</span> 전체 현황</button><button type="button" data-gallery-pos="1" aria-pressed="false" aria-controls="ctl-stage"><span>02</span> 현장 상세</button><button type="button" data-gallery-pos="2" aria-pressed="false" aria-controls="ctl-stage"><span>03</span> 생산 통계</button><button type="button" data-gallery-pos="3" aria-pressed="false" aria-controls="ctl-stage"><span>04</span> 라인·설비</button><button type="button" data-gallery-pos="4" aria-pressed="false" aria-controls="ctl-stage"><span>05</span> 알람 이력</button></div></div><div class="r9captions" aria-live="polite"><div class="r9cap"><span>01 / 05</span><div><h3>여러 현장의 가동 현황</h3><p>현장별 처리량과 가동 상태를 비교합니다. 긴급 알람에서 해당 현장으로 바로 이동합니다.</p></div></div><div class="r9cap" hidden><span>02 / 05</span><div><h3>현장별 운전 이력</h3><p>한 현장의 가동률과 처리량을 확인하고, 운전 상태가 바뀐 시점과 알람 발생 시각을 대조합니다.</p></div></div><div class="r9cap" hidden><span>03 / 05</span><div><h3>시간대별 생산량</h3><p>시간대별 처리량과 누적 처리량을 비교합니다. 이 화면에서는 처리한 중량을 kg 단위로 표시합니다.</p></div></div><div class="r9cap" hidden><span>04 / 05</span><div><h3>라인에서 개별 설비까지</h3><p>현장에서 라인을 선택하고 그 안에 연결된 설비의 운전 상태와 설정을 확인합니다.</p></div></div><div class="r9cap" hidden><span>05 / 05</span><div><h3>알람 이력 조회</h3><p>기간·설비·상태로 이력을 찾고, 알람 등급과 해당 설비의 조치 상태를 확인합니다.</p></div></div></div></div>
+    <div class="r9stage" id="ctl-stage"><button class="r9shot" type="button" data-gidx="0" aria-label="여러 현장의 가동 현황 크게 보기"><img id="picture-dash" src="/assets/control/plant-overview.c03385af34.png" alt="여러 현장의 가동 현황" loading="lazy"><span class="r9lens"><svg class="ic " aria-hidden="true"><use href="#i-plus"/></svg> 확대</span></button><button class="r9shot" type="button" data-gidx="1" aria-label="현장별 운전 이력 크게 보기" hidden><img id="picture-active" src="/assets/control/plant-detail.c31df969d9.png" alt="현장별 운전 이력" loading="lazy"><span class="r9lens"><svg class="ic " aria-hidden="true"><use href="#i-plus"/></svg> 확대</span></button><button class="r9shot" type="button" data-gidx="2" aria-label="시간대별 생산량 크게 보기" hidden><img id="picture-stats" src="/assets/control/hourly-production.8a9b178c3a.png" alt="시간대별 생산량" loading="lazy"><span class="r9lens"><svg class="ic " aria-hidden="true"><use href="#i-plus"/></svg> 확대</span></button><button class="r9shot" type="button" data-gidx="3" aria-label="라인에서 개별 설비까지 크게 보기" hidden><img id="picture-equipment" src="/assets/control/plant-machines.f5329a4d4c.png" alt="라인에서 개별 설비까지" loading="lazy"><span class="r9lens"><svg class="ic " aria-hidden="true"><use href="#i-plus"/></svg> 확대</span></button><button class="r9shot" type="button" data-gidx="4" aria-label="알람 이력 조회 크게 보기" hidden><img id="picture-alarms" src="/assets/control/plant-alerts.ea23b03688.png" alt="알람 이력 조회" loading="lazy"><span class="r9lens"><svg class="ic " aria-hidden="true"><use href="#i-plus"/></svg> 확대</span></button></div></div><div class="project-practice v30-operation"><b>현장에서 이상을 놓쳤을 때</b><p>관제 화면에서 설비 상태를 확인하고 현장 담당자에게 조치 방법을 안내했습니다. 직접 제어가 필요한 경우에는 중앙에서 장비에 명령을 보냈습니다.</p></div></section>
+<section class="story" id="path" data-short="아키텍처" aria-label="현장과 중앙 서버의 역할" tabindex="-1"><div class="mc-key"><span>02</span>현장과 중앙 서버의 역할</div>
+<h2>중앙은 명령을 보내고, 현장 제어기가 실행 여부를 결정합니다</h2>
+<p>장비 구성이 다른 현장을 연결하기 위해 현장·라인·설비 단위로 통신 규격을 정했습니다. 중앙에서는 MQTT 전송 경로와 메시지의 식별자를 대조하고, 현장에서는 명령의 유효 시간과 장비 상태를 확인한 뒤 실행합니다.</p>
+<figure class="mc21-system" aria-label="현장과 중앙 서버, 관제 웹의 통신 구조">
+<figcaption><b>통합관제 아키텍처</b><span><em>수집·응답</em><em>조회·제어</em></span></figcaption>
+<div class="mc21-map"><div class="mc21-node mc21-edge"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v13H4z M7 14v-3 M12 14V9 M17 14v-2 M10 18v3 M14 18v3 M7 21h10"/></svg>현장별 설비</h3><div><strong>선별기 · 센서</strong><small>검출 결과와 운전 상태</small></div><div><strong>Edge Agent</strong><small>기록 보관 · 명령 검증</small></div></div><div class="mc21-arrows"><div><span>MQTT 5</span><i aria-hidden="true"></i></div><div><span>MQTT 5</span><i aria-hidden="true"></i></div></div><div class="mc21-node mc21-server"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v6H3z M3 14h18v6H3z M6.5 7h.5 M6.5 17h.5 M15 7h3 M15 17h3"/></svg>중앙 서버</h3><div><strong>Python Worker</strong><small>이벤트 수신 · 명령 발행</small></div><div><strong>PostgreSQL · TimescaleDB</strong><small>검출 이력 · 시간별 집계</small></div><div><strong>FastAPI</strong><small>권한 확인 · 명령 접수</small></div></div><div class="mc21-arrows"><div><span>WebSocket</span><i aria-hidden="true"></i></div><div><span>REST API</span><i aria-hidden="true"></i></div></div><div class="mc21-node mc21-web"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19v16h-19z M3 9h18 M5 6.5h1 M8 6.5h1 M6 15l3-2 3 3 5-5"/></svg>관제 웹</h3><div><strong>Next.js · React</strong><small>현장별 상태와 생산량</small></div><div><strong>운영자</strong><small>설비 제어 · 알람 조치</small></div></div></div>
+<div class="mc21-route"><div><b>현장 → 중앙</b><span>검출 기록과 알람을 저장하고, 제어 응답은 요청 ID와 연결해 추적합니다.</span></div>
+<div><b>중앙 → 현장</b><span>기록을 저장하면 확인을 보내고, 제어 요청에는 대상 장비와 유효 시간을 지정합니다.</span></div></div>
+</figure><div class="mc21-edgebox">
+<div class="mc21-caption"><h3>통신 지연과 설비 정지를 구분합니다</h3>
+<p>현장에서 관측한 시각과 중앙에서 수신한 시각을 함께 보여줍니다. 새 데이터가 늦어지면 이전 연결 상태를 숨기고 ‘연결 확인 불가’로 표시합니다.</p></div>
+<figure data-gallery="mc-edge"><div class="r9stage"><button class="r9shot" type="button" data-gidx="0" aria-label="엣지 통신 현황 · 최신, 지연, 미수신 상태를 비교하는 개발 화면 크게 보기"><img id="mc21-edges" alt="엣지 통신 현황 · 최신, 지연, 미수신 상태를 비교하는 개발 화면" src="/assets/control/plant-connection.3807465d92.png" loading="lazy"><span class="r9lens"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>확대</span></button></div>
+</figure></div></section>
+<section class="story" id="clock" data-short="원격제어" aria-label="현장 장애 분석과 수정" tabindex="-1"><div class="mc-key"><span>03</span>현장 장애 분석과 수정</div>
+<h2>정지 요청을 막은 약 17ms의 시각 차이를 찾았습니다</h2>
+<p>관제 웹에 남은 단서는 ‘응답 시간 초과’였습니다. 같은 요청 ID로 중앙과 현장 로그를 대조하자 현장의 거부 시각이 중앙의 발행 시각보다 빨랐습니다. 제어기가 미래의 명령으로 인식한 것입니다.</p>
+<div class="r9trace">
+<div class="r9trace-top"><span>2026.12.17 &nbsp; / &nbsp; 현장 정지 요청 1건</span><b>중앙 서버와 현장 제어기의 로그 대조</b></div>
+<div class="r9tracerow"><div><small>수정 전</small><b>제어 요청 거부</b><p>현장 시계로는 아직 발행 전</p></div><span>→</span><div><small>관제 기록</small><b>응답 시간 초과</b><p>중앙에 거부 사유가 전달되지 않음</p></div></div>
+<div class="r9tracerow is-new"><div><small>수정 후</small><b>발행 시각에 재검사</b><p>유효 시간과 장비 상태 재확인</p></div><span>→</span><div><small>현장 재시험</small><b>정상 응답 확인</b><p>같은 조건에서 실제 장비로 확인</p></div></div></div>
+<div class="mc21-note"><b>실행 조건은 유지하고 중복 요청을 방지했습니다</b><p>요청과 대상을 확인하고, 시각 차이가 허용 범위 안일 때만 발행 시각까지 기다리도록 현장 코드를 수정했습니다. 기존 만료 시각은 유지했습니다. 장비 실행 여부가 불확실하면 결과를 먼저 조회하고 명령을 자동으로 다시 보내지 않습니다.</p></div>
+<div class="mc21-incidents">
+<figure data-gallery="mc-missing"><figcaption>현장 응답을 받지 못한 경우</figcaption><div class="r9stage"><button class="r9shot" type="button" data-gidx="0" aria-label="응답 미수신 · 실행 결과를 확인하도록 안내하는 개발 화면 크게 보기"><img id="mc21-timeout-compact" alt="응답 미수신 · 실행 결과를 확인하도록 안내하는 개발 화면" src="/assets/control/no-response.fe643b187d.png" loading="lazy"><span class="r9lens"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>확대</span></button></div></figure>
+<figure data-gallery="mc-rejected"><figcaption>시각 차이로 현장이 거부한 경우</figcaption><div class="r9stage"><button class="r9shot" type="button" data-gidx="0" aria-label="시각 차이로 요청 거부 · 두 장치의 시각 동기화 안내 화면 크게 보기"><img id="mc21-skew-compact" alt="시각 차이로 요청 거부 · 두 장치의 시각 동기화 안내 화면" src="/assets/control/clock-skew.6324e59c5c.png" loading="lazy"><span class="r9lens"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>확대</span></button></div></figure>
+</div></section>
+<section class="story" id="retry" data-short="검출 수집" aria-label="검출 기록의 재전송과 중복 방지" tabindex="-1"><div class="mc-key"><span>04</span>검출 기록의 재전송과 중복 방지</div>
+<h2>검출 기록은 다시 받되, 수량은 한 번만 더합니다</h2>
+<p>MQTT 브로커가 기록을 받아도 현장 장비는 중앙 DB의 저장 확인을 기다립니다. 같은 기록이 다시 들어오면 세션 ID와 검출 ID를 대조하고, 새로 저장한 건만 생산량에 더하도록 구현했습니다.</p>
+<div class="mqtt-print"><div><b>01　첫 전송</b><p>A를 저장하고 응답이 끊겼습니다. 누적 1건, 확인 대기 1건입니다.</p></div><div><b>02　재전송</b><p>A의 저장을 확인했습니다. 누적 1건, 확인 대기 0건입니다.</p></div><div><b>03　새 기록</b><p>같은 시각의 다른 기록 B를 저장했습니다. 누적 2건입니다.</p></div></div>
+ <div class="lab mqttlab"><div class="labhead"><b>검출 기록 재전송 시뮬레이션</b></div>
+ <div id="mqtt-steps" class="mqtt-nav" role="group" aria-label="전송 단계 선택"><button data-net="0" aria-pressed="true">1. 처음 전송</button><button data-net="1" aria-pressed="false">2. 같은 기록 재전송</button><button data-net="2" aria-pressed="false">3. 다른 기록 전송</button></div>
+ <div class="ledger"><div><span>수신 횟수</span><strong id="sent">1회</strong></div><div><span>누적 검출 건수</span><strong class="blue" id="stored">1건</strong></div><div><span>저장 확인 대기</span><strong id="pending">1건</strong></div></div>
+ <p id="net-caption" role="status"></p></div>
+<div class="project-practice" id="mqtt-review" tabindex="-1"><b>팀원에게 맡긴 전송 기능을 어떻게 검토했나</b>
+<p>현장 수집량을 MQTT로 보내는 기능을 팀원에게 맡겼습니다. AI로 작성한 코드를 함께 살펴보니, 전송 전에 원본을 제대로 읽지 못했습니다. 팀원이 조회 로직을 수정하고 저는 조회·처리·전송이 이어지는지 검증했습니다. 이전까지 제가 직접 하던 구현을 나눠 맡으며 검토와 통합에 집중할 수 있었습니다.</p></div></section>
+<section class="story" id="migration" data-short="현장 이관" aria-label="캔 선별기 데이터 이관과 집계" tabindex="-1"><div class="mc-key"><span>05</span>캔 선별기 데이터 이관과 집계</div>
+<h2>뒤늦게 도착한 기록도 검출한 시간대에 반영합니다</h2>
+<p>캔 선별 현장 한 곳에서 라인 1개와 설비 3대를 연결했습니다. 기존 6개 세션의 검출 기록을 중앙 DB로 옮기는 로직과 시간별 집계를 직접 개발하고 현장에서 이관 결과를 검증했습니다.</p>
+<div class="r9total"><div><small>캔 선별기 초기 이관</small><strong>22,559<em>건</em></strong></div><div><div class="r9split" role="img" aria-label="11월 8,241건과 12월 14,318건의 합 22,559건"><i></i><i></i></div><div><span>11월　8,241건</span><span>12월　14,318건</span></div></div></div>
+<div class="mc21-pair"><div><b>한국 시간 기준으로 집계</b><p>장비가 기록한 검출 시각을 한 시간 단위로 묶었습니다. 검출 시각이 같아도 ID가 다르면 각각 한 건으로 셉니다.</p></div>
+<div><b>기존 카운터와 중복 집계 방지</b><p>검출 기록을 수량으로 쓰도록 설정한 라인만 집계합니다. 같은 시간대에 다른 생산 카운터가 있으면 합산을 중단합니다.</p></div></div>
+</section>
+<section class="story" id="alarm" data-short="알람 복구" aria-label="설비 알람과 운영자 조치" tabindex="-1"><div class="mc-key"><span>06</span>설비 알람과 운영자 조치</div>
+<h2>담당자가 조치를 마쳐도 설비 경고는 남을 수 있습니다</h2>
+<p>설비가 보내는 경고 신호와 운영자가 기록한 조치 상태를 분리해 서버와 화면에 반영했습니다. 관제 웹이 다시 연결되면 마지막 확인 지점부터 빠진 이벤트를 조회하도록 복구 절차도 설계하고 구현했습니다.</p>
+<figure class="mc21-alarm" data-gallery="mc-alarms">
+<div class="mc21-state"><figcaption>알람 상세</figcaption>
+<div role="group" aria-label="알람 조치 전후 화면 선택"><button type="button" aria-controls="mc21-detail" data-gallery-pos="0" aria-pressed="true">조치 전</button><button type="button" aria-controls="mc21-detail" data-gallery-pos="1" aria-pressed="false">조치 후</button></div></div>
+<div class="r9stage" id="mc21-detail"><button class="r9shot" type="button" data-gidx="0" aria-label="조치 전 · 설비 알람 감지 중, 운영자 미조치 크게 보기"><img id="mc21-open" alt="조치 전 · 설비 알람 감지 중, 운영자 미조치" src="/assets/control/alarm-open.84a8480b0a.png" loading="lazy"><span class="r9lens"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>확대</span></button><button class="r9shot" type="button" data-gidx="1" aria-label="조치 후 · 조치 완료로 기록해도 설비 알람은 감지 중 크게 보기" hidden><img id="mc21-resolved" alt="조치 후 · 조치 완료로 기록해도 설비 알람은 감지 중" src="/assets/control/alarm-handled.3d1f4ded4f.png" loading="lazy"><span class="r9lens"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>확대</span></button></div>
+<div class="mc21-change" aria-live="polite"><div class="r9cap">설비가 온도 경고를 보내고 있습니다. 화면에 <b>감지 중</b>과 <b>미조치</b>가 함께 표시됩니다.</div><div class="r9cap" hidden>담당자가 점검을 기록해 <b>조치 완료</b>로 바뀌었습니다. 설비의 경고 신호는 여전히 <b>감지 중</b>입니다.</div></div></figure>
+<div class="mc21-recovery"><div class="mc21-recovery-top"><h3>16분간 통신이 끊긴 상황을 재현했습니다</h3><span>관제 웹 자동화 테스트</span></div>
+<ol><li><span>두 번에 나눠 조회</span><strong>203<em>건</em></strong><small>첫 페이지 200건과 다음 3건</small></li><li><span>새로 복구한 이벤트</span><strong>202<em>건</em></strong><small>이미 받은 이벤트 1건 제외</small></li><li><span>긴급 알림 표시</span><strong>1<em>회</em></strong><small>실시간으로 다시 받아도 중복 표시 방지</small></li></ol>
+<p>복구한 이력에서 현재도 조치가 필요한 긴급 알람을 다시 확인합니다. REST로 복구한 이벤트가 WebSocket으로 들어와도 같은 알림이 두 번 열리지 않는지 검증했습니다.</p></div></section>
+</article>
+<template data-view-slot="webai"></template>
+<template data-view-slot="parking"></template>
+<template data-view-slot="campus"></template>
+
+</main>
+ <div class="wrap next-wrap"><a class="next" id="next" href="/projects/zaemit/"><small>다음 챕터</small><span id="next-title">ZgAI·Zaemit 웹사이트 생성 AI 엔진</span><svg class="ic"><use href="#i-arrow"/></svg></a></div>
+</div>
+<footer id="contact"><div class="wrap">
+ <div class="foot-row"><div><p class="contact-label">연락처</p><h2>김진산 <span>AI·SW 개발팀장</span></h2></div><div class="email-row"><a href="mailto:yug6789@naver.com">yug6789@naver.com <svg class="ic"><use href="#i-go"/></svg></a><button class="copy" aria-label="이메일 주소 복사" type="button" id="copy"><svg class="ic"><use href="#i-copy"/></svg></button><span class="copied" id="copy-status" role="status"></span></div></div>
+ <div class="foot-base"><a class="link" rel="me" href="https://github.com/JinSan-RM" aria-label="김진산 GitHub 프로필">© 2026 Jinsan Kim · GitHub <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></a><a class="link" href="/">처음으로 <svg class="ic up"><use href="#i-down"/></svg></a></div>
+</div></footer>
+<dialog id="screenViewer" aria-labelledby="screen-title">
+ <div class="dialog-top"><b id="screen-title" aria-live="polite">홈 화면</b><button type="button" id="close-viewer" aria-label="확대 화면 닫기" autofocus><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+ <div class="dialog-scroll" tabindex="0" aria-label="아래로 스크롤해 화면 전체 보기"></div>
+ <div class="dialog-base"><button type="button" data-view="-1" class="link"><svg class="ic turn" aria-hidden="true"><use href="#i-arrow"/></svg>이전</button><span id="view-index" aria-live="polite"></span><button type="button" data-view="1" class="link">다음<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+</dialog>
+<dialog id="r9-index" aria-labelledby="index-name">
+<div class="r9th"><h2 id="index-name">목차 <small>01 — 09</small></h2><button autofocus class="close-r9" data-close="r9-index" aria-label="목차 닫기"><svg class="ic " aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+<nav class="r9tlist" aria-label="전체 9개 챕터"><a class="r9tocrow" data-chapter="home" href="/"><span>01</span><div><b>소개 및 경력</b><small>김진산 · AI·SW 개발팀장</small></div><svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a><a class="r9tocrow" data-chapter="spectral" href="/projects/hyperspectral-sorting/"><span>02</span><div><b>초분광 AI</b><small>초분광 AI 선별 시스템</small></div><svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a><a class="r9tocrow" data-chapter="monitoring" href="/projects/industrial-monitoring/"><span>03</span><div><b>산업용 사물인터넷</b><small>산업 설비 통합관제 시스템</small></div><svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a><a class="r9tocrow" data-chapter="webai" href="/projects/zaemit/"><span>04</span><div><b>생성형 AI</b><small>ZgAI · Zaemit 웹사이트 생성 AI 엔진</small></div><svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a><a class="r9tocrow" data-chapter="parking" href="/projects/license-plate-recognition/"><span>05</span><div><b>컴퓨터 비전</b><small>차량번호 인식과 주차관제</small></div><svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a><a class="r9tocrow" data-chapter="campus" href="/projects/ai-sw-campus/"><span>06</span><div><b>풀스택 개발</b><small>AI·SW CAMPUS</small></div><svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a><a class="r9tocrow" data-chapter="teaching" href="/#teaching"><span>07</span><div><b>강의 및 강사 활동</b><small>부트캠프 주강사 · 기업·대학 출강 · 프로젝트 지도</small></div><svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a><a class="r9tocrow" data-chapter="other" href="/#other"><span>08</span><div><b>기타 프로젝트</b><small>외주 개발과 데이터 사업</small></div><svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a><a class="r9tocrow" data-chapter="achievements" href="/#achievements"><span>09</span><div><b>논문·특허·수상</b><small>공동 연구 · 특허 출원 · 프로젝트 수상</small></div><svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a></nav>
+<div class="r9tf"><a href="/#profile">경력과 기술 <svg class="ic " aria-hidden="true"><use href="#i-down"/></svg></a><a href="/#contact">연락하기 <svg class="ic " aria-hidden="true"><use href="#i-go"/></svg></a></div>
+</dialog>
+<dialog id="r9-zoom" aria-labelledby="zoom-title">
+<div class="r9th"><b id="zoom-title">개발 화면</b><button class="close-r9" data-close="r9-zoom" aria-label="화면 닫기" autofocus><svg class="ic " aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+<div id="full-view" tabindex="0" aria-label="개발 화면 확대 보기"><img alt=""></div>
+<div class="r9tf"><button type="button" data-slide="-1" class="link"><svg class="ic turn" aria-hidden="true"><use href="#i-arrow"/></svg> 이전</button><button type="button" id="pixel" aria-pressed="false">원본 크기</button><span id="zoom-page"></span><button type="button" data-slide="1" class="link">다음 <svg class="ic " aria-hidden="true"><use href="#i-arrow"/></svg></button></div></dialog><script src="/assets/site/portfolio.5c2e60b3c7.js"></script>
+</body></html>
